@@ -19,8 +19,8 @@
     --text-soft:#6b7185;
     --text-faint:#9aa0b4;
 
-    --green:#159a5b;
-    --green-bg:#e5f7ec;
+    --green:#254e79;
+    --green-bg:#e6edf7;
     --red:#e0435c;
     --red-bg:#fdeaee;
     --amber:#d99a1f;
@@ -29,8 +29,8 @@
     --blue-bg:#e9f0ff;
     --pink:#e0559a;
     --pink-bg:#fceaf4;
-    --teal:#1fa89a;
-    --teal-bg:#e2f6f4;
+    --teal:#455d86;
+    --teal-bg:#e4eaf4;
     --violet:#7c5cd9;
     --violet-bg:#efe9fb;
 
@@ -312,9 +312,41 @@
   .client-detail .info-opportunity{background:#f4eeff;border-color:#ddd0f7;border-left:4px solid #8862cb}
   .client-detail .info-opportunity .eyebrow{color:#62409e}
   .client-detail .info-card.empty p{color:#576075}
-  .client-detail .next-step{background:#e3f7ed;border-color:#addac5;border-left:4px solid #39916b}
+  .client-detail .next-step{background:#ecf1fa;border-color:#ccd8eb;border-left:4px solid #345b92}
   .client-detail .next-step .eyebrow{color:#1c6043}
   @media(max-width:590px){.clients-grid .row[data-bucket]{padding-left:9px}.results-block{padding:10px}}
+
+  /* RDA · sistema visual editorial */
+  :root{--card:#fbfcfe;--bg-soft:#edf1f7;--text:#1b2940;--text-soft:#4d5c74;--text-faint:#586982;--shadow:0 12px 35px rgba(8,20,44,.18);--radius-lg:15px;--radius-md:11px;--border:#d9e0ed}
+  [hidden]{display:none!important}
+  body{background:linear-gradient(150deg,#111c32,#233854);color:var(--text)}
+  .brand-text p{color:#c3cede}
+  .rda-tabs{border-radius:12px;background:#e9eef6;padding:4px}
+  .rda-tabs .tab-btn{border-radius:8px;display:flex;align-items:center;gap:7px}
+  .rda-tabs .tab-btn.active{background:#253b58}
+  .rda-tabs svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .reference-note{color:#d4e0f0;font-size:13px;margin:0 0 11px}
+  .agency-score-card,.agency-score-card.score-thermo{background:linear-gradient(135deg,#243852,#364e71);box-shadow:var(--shadow)}
+  .agency-score-card.score-thermo{background:linear-gradient(135deg,#3c3659,#514773)}
+  .stat-chip{border-top:3px solid #748db1}
+  .stat-chip:nth-child(2){border-top-color:#9b5268}
+  .stat-chip:nth-child(3){border-top-color:#665384}
+  .stat-chip:nth-child(4){border-top-color:#8b713c}
+  [data-bucket="bem"]{--group-ink:#21476d;--group-accent:#5f83ae;--group-fill:#e2ebf7;--group-row:#f4f7fc}
+  [data-bucket="atencao"]{--group-ink:#6d501f;--group-accent:#ad8846;--group-fill:#f2e8d5;--group-row:#faf7ef}
+  [data-bucket="critico"]{--group-ink:#7b304a;--group-accent:#ae5b73;--group-fill:#f1dfe5;--group-row:#fbf4f7}
+  [data-bucket="semLeitura"]{--group-ink:#46546e;--group-accent:#8796af;--group-fill:#e7ecf4;--group-row:#f5f7fa}
+  .bucket-head[data-bucket]{letter-spacing:.075em}
+  .row-name b{font-size:14px}
+  .client-detail .next-step .eyebrow{color:#28496f}
+  .client-detail .next-step p{color:#243b5c}
+  .client-detail .pending-read,.archive-row .presence-tag{background:#e9edf5;color:#46546e}
+  .archive-list{max-width:100%}
+  .archive-heading{margin:0;padding:11px 18px;background:#e7ecf4;color:#46546e;font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.065em;border-left:4px solid #8194af}
+  .archive-row{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:14px 18px;border-bottom:1px solid var(--border);font-size:14px}
+  .archive-row:last-child{border-bottom:0}
+  .tab-btn:focus-visible{outline:2px solid #4572a0;outline-offset:2px}
+  @media(max-width:590px){.rda-tabs{width:100%;justify-content:space-between}.rda-tabs .tab-btn{padding:8px 9px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -325,15 +357,17 @@
       <div class="brand-mark"><img src="assets/logo-pracima.png" alt="Pra Cima Company"></div>
       <div class="brand-text">
         <h1>Apresentação de Performance</h1>
-        <p>Pra Cima Company · carteira RDA · Agosto → Setembro 2026</p>
+        <p>PraCima Company · Carteira em 21/12/2026</p>
       </div>
     </div>
+    <nav class="tabs rda-tabs" aria-label="Visões da carteira"><button class="tab-btn active" type="button" id="tab-current" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h8"/></svg>Carteira atual</button><button class="tab-btn" type="button" id="tab-outside" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="5" rx="1"/><path d="M6 9v11h12V9M10 13h4"/></svg>Saídas e histórico</button></nav>
   </div>
 
   <div id="statStrip"></div>
 
   <!-- CLIENTES -->
   <section class="view active" id="view-clients">
+    <p class="reference-note">A lista reflete a carteira atual. Os números e notas de campanha abaixo são do painel anterior, de julho a setembro de 2026.</p>
     <div class="clients-grid">
       <div class="list-card">
         <div class="list-head">
@@ -358,8 +392,10 @@
     </div>
   </section>
 
+  <section id="view-outside" class="view" aria-labelledby="tab-outside" hidden><div class="list-card archive-list"><div class="list-head"><h3>Saídas e histórico da carteira</h3><span>Contas fora da carteira atual, para consulta na reunião.</span></div><div id="outsideRows"></div></div></section>
+
   <div class="footer-bar">
-    <div class="left">Dados de tráfego (Meta Ads) — últimos 3 meses com histórico (Jul → Ago → Set) nos clientes com essa trajetória na agência · Relação/gargalo em atualização para a reunião · RDA / Pra Cima Company</div>
+    <div class="left">Carteira: 21/12/2026 · Indicadores de referência: julho a setembro de 2026 · RDA / PraCima Company</div>
   </div>
 
 </div>
@@ -389,6 +425,7 @@ const HEALTH_TIERS = [
 ];
 function healthTier(score){ return HEALTH_TIERS.find(t=>score>=t.min); }
 const PRESENCE = {
+  semLeitura: {label:'Em verificação', color:'var(--text-soft)', bg:'var(--bg-soft)'},
   presente:  {label:'Presente',  color:'var(--green)', bg:'var(--green-bg)'},
   parcial:   {label:'Parcial',   color:'var(--teal)',  bg:'var(--teal-bg)'},
   distante:  {label:'Distante',  color:'var(--amber)', bg:'var(--amber-bg)'},
@@ -399,7 +436,7 @@ const PRESENCE = {
 // Contas de anúncio do Meta localizadas via MCP (Meta Ads) e Opportunity Score
 // oficial de cada conta (0-100, escala da própria Meta — mede alinhamento com
 // boas práticas da plataforma, não é o "score de saúde" da conta com a agência).
-const CLIENTS = [
+const REFERENCE_CLIENTS = [
   {name:'RedeBr', presence:'presente', delicado:true, bucketOverride:'bem',
     presenceNote:'Voltou a estar presente — fase boa de relação, fluindo bem melhor. Comportamento ainda é complicado às vezes, mas não mais no padrão "só aparece pra reclamar" de antes.',
     invest:'R$ 2.000 Google + R$ 6.000 Meta (média mensal)',
@@ -481,7 +518,7 @@ const CLIENTS = [
     gargalo:null, oportunidade:'Trabalhos pontuais conforme demanda, mesmo modelo do RioSul.',
     proximo:'Aguardar a próxima demanda sazonal do cliente.',
     meta:{accountId:'1523636822159189', accountName:'CA - Rio Sul Tradição', business:'Rio Sul', score:100, topRec:null, lift:0,
-      correcao:'⚠️ Usa a mesma conta Meta do RioSul Tradição, compartilhada — sem atividade própria registrada, não gera dado de tráfego/evolução separado. Não há necessidade de puxar meses anteriores, pois não muda nada.'}},
+      correcao:'Usa a mesma conta Meta do RioSul Tradição, compartilhada — sem atividade própria registrada, não gera dado de tráfego/evolução separado. Não há necessidade de puxar meses anteriores, pois não muda nada.'}},
 
   {name:'Abuse', presence:'presente',
     presenceNote:'Relação ótima agora — campanha evolutiva levando pro grupo (WhatsApp), que a cliente tem elogiado bastante.',
@@ -542,7 +579,7 @@ const CLIENTS = [
     oportunidade:'Bom case de vendas pra documentar antes do encerramento, já que o resultado foi muito bom enquanto durou.',
     proximo:'Acompanhar o processo de encerramento combinado com o cliente; aproveitar pra registrar o case de sucesso em vendas antes de sair.',
     meta:{accountId:'1529265070956235', accountName:'Barra dois (pessoal)', business:null, score:81, topRec:'Aumentar orçamento de 5 campanhas', lift:10,
-      correcao:'⚠️ Conta corrigida em 13/09/2026: a conta usada antes ("Grupo Barra 2" / 1515195049412961, praticamente sem atividade real) estava errada. A conta certa é esta — campanhas ativas por modelo de veículo, otimizando para mensagens no WhatsApp.'}},
+      correcao:'Conta corrigida em 13/09/2026: a conta usada antes ("Grupo Barra 2" / 1515195049412961, praticamente sem atividade real) estava errada. A conta certa é esta — campanhas ativas por modelo de veículo, otimizando para mensagens no WhatsApp.'}},
 
   {name:'Excalibur Festas', presence:'ausente', saindo:true, saindoLabel:'Cliente que saiu',
     presenceNote:'Cliente que já saiu da carteira — mantido aqui só como histórico/referência.',
@@ -565,7 +602,7 @@ const CLIENTS = [
     oportunidade:'Cliente topa pagar pela agência fazer o site dele — oportunidade de upsell real. Se a agência se posicionar como parceira e ficar em cima nesse momento de reajuste, fecham com certeza.',
     proximo:'Dar apoio maior nesse período de readaptação comercial do cliente, se posicionar como parceiro e avançar a proposta do site antes que o cliente esfrie.',
     meta:{accountId:'1138519810136500', accountName:'Horto Grande Rio', business:'Horto Grande Rio', score:91, topRec:'Otimizar criativos com melhorias Advantage+', lift:6},
-    google:{spend:0, conversions:0, note:'⚠️ Conta "Horto Grande Rio (Conta Antiga)" no Google Ads — todas as campanhas pausadas, zero gasto e zero impressão nos últimos 30 dias. Pode ser conta legada; vale confirmar se existe uma conta Google ativa diferente.'}},
+    google:{spend:0, conversions:0, note:'Conta "Horto Grande Rio (Conta Antiga)" no Google Ads — todas as campanhas pausadas, zero gasto e zero impressão nos últimos 30 dias. Pode ser conta legada; vale confirmar se existe uma conta Google ativa diferente.'}},
 
   {name:'Santorini', presence:'retomando', delicado:true,
     presenceNote:'Um dos clientes com mais alerta agora — não têm interlocutor definido de comunicação entre as duas pontas, e nem objetivo/métrica clara do que deve ser medido. Cliente pediu acesso à conta de anúncios e quer interferir direto nas campanhas.',
@@ -590,7 +627,7 @@ const CLIENTS = [
     oportunidade:'Cliente profissional, de franquia, com bom potencial — construir um laço forte agora pode garantir continuidade longa.',
     proximo:'Ficar sempre atento e próximo nesse início; garantir que a campanha mostre resultado rápido pra eles sentirem a efetividade e continuarem animados.',
     meta:{accountId:'1345038900561958', accountName:'CONTA 01', business:'OdontoCompany Petrópolis', score:73, topRec:'Otimizar criativos com melhorias Advantage+', lift:20,
-      correcao:'⚠️ Existem 3 contas de anúncio com o nome "OdontoCompany Petrópolis" (CONTA 01, Conta 02, CONTA 03) — esta (CONTA 01 / 1345038900561958) é a única com campanhas ativas e gastando; as outras duas estão zeradas/pausadas.'}},
+      correcao:'Existem 3 contas de anúncio com o nome "OdontoCompany Petrópolis" (CONTA 01, Conta 02, CONTA 03) — esta (CONTA 01 / 1345038900561958) é a única com campanhas ativas e gastando; as outras duas estão zeradas/pausadas.'}},
 
   {name:'Mario Gás', presence:'presente', delicado:true,
     presenceNote:'Contato direto tanto com o responsável quanto com o comercial pra ajustes. Comunicação vinha com certo gargalo, mas está melhorando.',
@@ -603,7 +640,7 @@ const CLIENTS = [
     oportunidade:'Boa colaboração dos dois lados pra deixar a campanha o mais otimizada possível — vale levar essa leitura de preço pro cliente como um dado objetivo, não só uma suspeita.',
     proximo:'Ajustar geolocalização no tráfego; levar pro cliente a leitura de que o gargalo real agora é preço/comercial, não mídia, pra eles decidirem o que fazer com isso.',
     meta:{accountId:'3254919854696315', accountName:'00 - Gás do Mario Bros', business:'Gás Família Mário Bros', score:100, topRec:null, lift:0,
-      correcao:'⚠️ Existem duas contas com o nome "Gás do Mario Bros" — esta (3254919854696315) é a que está realmente ativa; a outra (1712546553513165) não tem nenhuma campanha rodando.'}},
+      correcao:'Existem duas contas com o nome "Gás do Mario Bros" — esta (3254919854696315) é a que está realmente ativa; a outra (1712546553513165) não tem nenhuma campanha rodando.'}},
 
   {name:'Bike Express', presence:'distante', saindo:true,
     presenceNote:'Projeto interno entre a dona da agência e outra pessoa, que entrou em declínio — não parece estar indo bem.',
@@ -618,6 +655,23 @@ const CLIENTS = [
     meta:{accountId:'1121245543600009', accountName:'Bike Express', business:'iPhone Express 021', score:100, topRec:null, lift:0}},
 ];
 
+const CURRENT_NAMES = [
+ ['RedeBr','Rede BR'],['Odonto Company','OdontoCompany'],['Sal da terra','Sal da Terra'],
+ ['RR ON Auto','RR ON Autopeças'],['Horto','Horto Grande Rio'],['Mario Gás','Mário Gás'],
+ ['Vamos Festas','Espaço Vamos'],['Auditório','Auditório Edite Rocha'],['Abuse','Abuse'],['Plasart','Plasart']
+];
+function newClient(name,status,next){
+ return {name,status,presence:'semLeitura',metrics:[],noReference:true,invest:'Não consolidado neste painel.',presenceNote:'Leitura em atualização.',proximo:next};
+}
+const CLIENTS=CURRENT_NAMES.map(([ref,name])=>({...REFERENCE_CLIENTS.find(c=>c.name===ref),name,...(name==='Plasart'?{status:'Em espera'}:{})})).concat([
+ newClient('Djan Imóveis','Em carteira','Revisar as frentes atuais na próxima atualização do painel.'),
+ newClient('Marcela Scarpine','Acompanhamento','Confirmar o retorno comercial antes de decidir continuidade.'),
+ newClient('WePink','Caxias e Américas','Acompanhar Caxias e Américas separadamente.'),
+]);
+const OUTSIDE=[
+ ['Santorini','Saiu da carteira',true],['Barra 2','Encerrado',true],['Excalibur Festas','Encerrado',true],
+ ['Mega Mais','Histórico',false],['Bike Express','Em espera',false],['Romanella','Pontual',false],['Rio Sul Tradição','Pontual',false]
+];
 // ------------------------------------------------------------------
 // TERMÔMETRO PRA CIMA — score próprio da agência (0-100), diferente do
 // Meta Opportunity Score. Combina dois blocos que NÃO se misturam:
@@ -771,7 +825,7 @@ function agencyScore(){
 }
 
 function avgThermometer(){
-  const scores = CLIENTS.map(c=>computeThermometer(c).total);
+  const scores = CLIENTS.filter(c=>!c.noReference).map(c=>computeThermometer(c).total);
   return Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
 }
 
@@ -799,11 +853,11 @@ function statStrip(){
         <text x="32" y="38" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="20" fill="#fff">${score}</text>
       </svg>
       <div class="txt">
-        <h3>Meta Opportunity Score da carteira</h3>
+        <h3>Meta Opportunity Score · referência anterior</h3>
         <p>Média entre ${scored.length} contas conectadas via Meta Ads — mede alinhamento com boas práticas da própria plataforma, <strong>não</strong> é o termômetro próprio da agência (ao lado).</p>
       </div>
     </div>
-    <div class="agency-score-card" style="background:linear-gradient(135deg,${scoreColor(termAvg).bg} 0%, ${scoreColor(termAvg).main} 100%);">
+    <div class="agency-score-card score-thermo">
       <svg class="ring" viewBox="0 0 64 64">
         <circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="7"/>
         <circle cx="32" cy="32" r="27" fill="none" stroke="#fff" stroke-width="7"
@@ -812,7 +866,7 @@ function statStrip(){
         <text x="32" y="38" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="20" fill="#fff">${termAvg}</text>
       </svg>
       <div class="txt">
-        <h3>Termômetro Pra Cima da carteira</h3>
+        <h3>Termômetro PraCima · referência anterior</h3>
         <p>Score próprio: ${Math.round(TERMOMETRO_PESOS.relacao*100)}% Relação (manual, gestor) + ${Math.round(TERMOMETRO_PESOS.trafego*100)}% Tráfego (automático, Meta) — pesos ajustáveis em TERMOMETRO_PESOS.</p>
       </div>
     </div>`;
@@ -821,8 +875,8 @@ function statStrip(){
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;">${agencyCard}</div>
     <div class="stat-strip">
       <div class="stat-chip"><div class="n num">${total}</div><div class="l">Clientes na carteira</div></div>
-      <div class="stat-chip"><div class="n num">${comGargalo}</div><div class="l">Com gargalo mapeado</div></div>
-      <div class="stat-chip"><div class="n num">${retomando}</div><div class="l">Sem atividade no período (retomando)</div></div>
+      <div class="stat-chip"><div class="n num">${comGargalo}</div><div class="l">Gargalo na referência anterior</div></div>
+      <div class="stat-chip"><div class="n num">${retomando}</div><div class="l">Retomando na referência anterior</div></div>
       <div class="stat-chip"><div class="n num">${semVenda}</div><div class="l">Sem dado de venda/fechamento</div></div>
     </div>
   `;
@@ -859,19 +913,21 @@ function sortedFilteredClients(){
   // Agrupa por bucket de saúde (bem/atenção/crítico/saída) pra bater o olho
   // rápido — a ordenação escolhida acima só decide a ordem dentro de cada
   // grupo, não entre grupos.
-  const bucketOrder = {bem:0, atencao:1, critico:2, saida:3};
+  const bucketOrder = {bem:0, atencao:1, critico:2, semLeitura:3, saida:4};
   return list.slice().sort((a,b)=>bucketOrder[healthBucket(a)]-bucketOrder[healthBucket(b)]);
 }
 
 // Bucket visual pra "bater o olho": bem / atenção / crítico, com os
 // clientes de saída sempre num grupo próprio no fim, à parte do score.
 const HEALTH_BUCKETS = [
-  {key:'bem', label:'✅ Bem', color:'var(--green)'},
-  {key:'atencao', label:'⚠️ Atenção', color:'var(--amber)'},
-  {key:'critico', label:'🔴 Crítico', color:'var(--red)'},
-  {key:'saida', label:'🚪 Em encerramento', color:'var(--text-soft)'},
+  {key:'bem', label:'Bem', color:'var(--green)'},
+  {key:'atencao', label:'Atenção', color:'var(--amber)'},
+  {key:'critico', label:'Crítico', color:'var(--red)'},
+  {key:'semLeitura', label:'Leitura em verificação', color:'var(--text-soft)'},
+  {key:'saida', label:'Em encerramento', color:'var(--text-soft)'},
 ];
 function healthBucket(client){
+  if(client.noReference) return 'semLeitura';
   if(client.saindo) return 'saida';
   // Override manual: cliente historicamente problemático, mas não está na
   // pior fase — teve aumento de resultado e de proximidade, então o bucket
@@ -908,14 +964,14 @@ function renderRows(){
     const mainMetric = c.metrics[0];
     const metricSummary = mainMetric
       ? `${mainMetric.label}: ${fmtNum(mainMetric.jul)}`
-      : (c.note ? c.note.text : 'Sem atividade');
-    const scoreBadge = `<span class="presence-tag" style="color:${h.color};background:${h.bg}" title="Termômetro (Relação ${term.relacao} · Tráfego ${term.trafego})">${term.total}</span>`;
+      : (c.note ? c.note.text : (c.noReference?'Sem comparativo confirmado':'Sem atividade no recorte'));
+    const scoreBadge = c.noReference ? '' : `<span class="presence-tag" style="color:${h.color};background:${h.bg}" title="Termômetro (Relação ${term.relacao} · Tráfego ${term.trafego})">${term.total}</span>`;
     const trend = displayTrend(c);
     const trendBadge = !trend ? '' : trend.dir==='stable'
-      ? `<span class="presence-tag" style="color:var(--text-soft);background:var(--bg-soft);" title="Tendência considerando a trajetória do cliente, não só o último mês">● Estável</span>`
+      ? `<span class="presence-tag" style="color:var(--text-soft);background:var(--bg-soft);" title="Tendência considerando a trajetória do cliente, não só o último mês">Estável</span>`
       : trend.dir==='up'
-      ? `<span class="presence-tag" style="color:var(--green);background:var(--green-bg);" title="Tendência considerando a trajetória do cliente, não só o último mês">▲ ${Math.round(trend.pct)}%</span>`
-      : `<span class="presence-tag" style="color:var(--red);background:var(--red-bg);" title="Tendência considerando a trajetória do cliente, não só o último mês">▼ ${Math.round(Math.abs(trend.pct))}%</span>`;
+      ? `<span class="presence-tag" style="color:var(--green);background:var(--green-bg);" title="Tendência considerando a trajetória do cliente, não só o último mês">+${Math.round(trend.pct)}%</span>`
+      : `<span class="presence-tag" style="color:var(--red);background:var(--red-bg);" title="Tendência considerando a trajetória do cliente, não só o último mês">−${Math.round(Math.abs(trend.pct))}%</span>`;
     const clientId = CLIENTS.indexOf(c);
     const opened = c.name===selectedName;
     return `
@@ -924,13 +980,13 @@ function renderRows(){
         <span class="row-name">
           <span class="dot" style="background:${h.color}"></span>
           <b>${c.name}</b>
-          ${c.saindo ? `<span title="${c.saindoLabel || 'Cliente de saída'}">🚪</span>` : ''}
+          ${c.saindo ? `<span title="${c.saindoLabel || 'Cliente de saída'}"></span>` : ''}
         </span>
         <span class="row-meta">${metricSummary}</span>
         <span class="row-badges">
           ${trendBadge}
           ${scoreBadge}
-          <span class="presence-tag" style="color:${p.color};background:${p.bg}">${p.label}</span>
+          <span class="presence-tag" style="color:${p.color};background:${p.bg}">${c.status || p.label}</span>
           <span class="row-chevron" aria-hidden="true"></span>
         </span>
       </button>
@@ -955,7 +1011,7 @@ function sparkline3m(m){
 function metricCard(m){
   const hasJun = m.jun !== null && m.jun !== undefined;
   const d = computeDelta(m.jun, m.jul);
-  const arrow = d.dir==='up' ? '▲' : d.dir==='down' ? '▼' : '—';
+  const arrow = d.dir==='up' ? '+' : d.dir==='down' ? '−' : '—';
   const deltaTxt = d.pct===null ? '' : `<span class="delta ${d.dir}">${arrow} ${Math.abs(d.pct)}%</span>`;
   const costTxt = (typeof m.cost === 'number') ? `<span style="color:var(--text-faint);">· custo/resultado R$ ${m.cost.toFixed(2).replace('.',',')}</span>` : '';
   const subTxt = hasJun
@@ -992,7 +1048,7 @@ function renderMetaCard(meta){
     const rec = meta.topRec
       ? `<div class="top-rec">Maior oportunidade da Meta: <b>${meta.topRec}</b> (+${meta.lift} pts)</div>`
       : `<div class="top-rec">Nenhuma recomendação pendente da Meta no momento.</div>`;
-    const ambiguous = meta.ambiguous ? `<div class="meta-flag">⚠ ${meta.ambiguous}</div>` : '';
+    const ambiguous = meta.ambiguous ? `<div class="meta-flag">${meta.ambiguous}</div>` : '';
     const correcao = meta.correcao ? `<div class="meta-flag" style="color:var(--green);">${meta.correcao}</div>` : '';
     return `
       <div class="meta-card">
@@ -1044,7 +1100,7 @@ function renderDetail(){
     : '';
   const metricsHtml = (c.metrics.length || c.note)
     ? `<div class="metric-grid">${c.metrics.map(metricCard).join('')}${noteCardHtml}</div>`
-    : `<div class="metric-grid"><div class="metric-card"><div class="eyebrow">Resultado</div><div class="val" style="font-size:14px;color:var(--text-faint);font-weight:600;">Sem atividade registrada neste período</div></div></div>`;
+    : `<div class="metric-grid"><div class="metric-card"><div class="eyebrow">Resultado</div><div class="val" style="font-size:14px;color:var(--text-faint);font-weight:600;">${c.noReference?'Comparativo em verificação':'Sem atividade registrada no recorte'}</div></div></div>`;
 
   const gargaloHtml = c.gargalo
     ? `<p>${c.gargalo}</p>`
@@ -1059,10 +1115,10 @@ function renderDetail(){
 
   const trend = displayTrend(c);
   const trendPill = !trend ? '' : trend.dir==='stable'
-    ? `<span class="health-pill" style="color:var(--text-soft);background:var(--bg-soft);margin-left:6px;" title="Considerando a trajetória do cliente, não só o último mês">● Estável</span>`
+    ? `<span class="health-pill" style="color:var(--text-soft);background:var(--bg-soft);margin-left:6px;" title="Considerando a trajetória do cliente, não só o último mês">Estável</span>`
     : trend.dir==='up'
-    ? `<span class="health-pill" style="color:var(--green);background:var(--green-bg);margin-left:6px;" title="Considerando a trajetória do cliente, não só o último mês">▲ Crescimento ${Math.round(trend.pct)}%</span>`
-    : `<span class="health-pill" style="color:var(--red);background:var(--red-bg);margin-left:6px;" title="Considerando a trajetória do cliente, não só o último mês">▼ Queda ${Math.round(Math.abs(trend.pct))}%</span>`;
+    ? `<span class="health-pill" style="color:var(--green);background:var(--green-bg);margin-left:6px;" title="Considerando a trajetória do cliente, não só o último mês">Crescimento ${Math.round(trend.pct)}%</span>`
+    : `<span class="health-pill" style="color:var(--red);background:var(--red-bg);margin-left:6px;" title="Considerando a trajetória do cliente, não só o último mês">Queda ${Math.round(Math.abs(trend.pct))}%</span>`;
 
   const commIssue = communicationIssue(c);
   const commAlertHtml = commIssue
@@ -1076,15 +1132,15 @@ function renderDetail(){
     <div class="detail-head">
       <div>
         <h2>${c.name}</h2>
-        <span class="health-pill clickable" id="termPill" style="color:${h.color};background:${h.bg}" title="Clique para ver o porquê do score">${h.label} · Termômetro ${term.total}</span>
+        ${c.noReference ? '<span class="health-pill pending-read">Termômetro não calculado</span>' : `<span class="health-pill clickable" id="termPill" style="color:${h.color};background:${h.bg}" title="Clique para ver o porquê do score">${h.label} · Termômetro ${term.total}</span>`}
         ${trendPill}
         ${semVenda ? `<span class="health-pill" style="color:var(--amber);background:var(--amber-bg);margin-left:6px;">Sem dado de venda</span>` : ''}
-        ${c.saindo ? `<span class="health-pill" style="color:#fff;background:var(--text-soft);margin-left:6px;">🚪 ${c.saindoLabel || 'Cliente de saída'}</span>` : ''}
+        ${c.saindo ? `<span class="health-pill" style="color:#fff;background:var(--text-soft);margin-left:6px;">${c.saindoLabel || 'Cliente de saída'}</span>` : ''}
         <div class="invest-line"><strong>Investimento:</strong> ${c.invest}</div>
-        <div class="invest-line" style="margin-top:2px;">
+        ${c.noReference ? '' : `<div class="invest-line" style="margin-top:2px;">
           <strong>Relação (manual):</strong> ${term.relacao} &nbsp;·&nbsp;
           <strong>Tráfego (Meta, automático):</strong> ${term.trafego}
-        </div>
+        </div>`}
       </div>
       <span class="presence-tag" style="color:${p.color};background:${p.bg}">${p.label}</span>
     </div>
@@ -1142,6 +1198,18 @@ document.getElementById('quedaTrafegoToggle').addEventListener('change', e=>{ on
 // ------------------------------------------------------------------
 // INIT
 // ------------------------------------------------------------------
+function showArchive(on){
+ const a=document.getElementById('tab-current'), b=document.getElementById('tab-outside');
+ a.classList.toggle('active',!on); b.classList.toggle('active',on);
+ a.setAttribute('aria-pressed', String(!on)); b.setAttribute('aria-pressed',String(on));
+ const v=document.getElementById('view-clients'), w=document.getElementById('view-outside');
+ v.hidden=on; w.hidden=!on; v.classList.toggle('active',!on); w.classList.toggle('active',on);
+ document.getElementById('statStrip').hidden=on;
+}
+const archiveTitle=(label,exit)=>'<h4 class="archive-heading">'+label+'</h4>'+OUTSIDE.filter(x=>x[2]===exit).map(x=>'<div class="archive-row"><span>'+x[0]+'</span><span class="presence-tag">'+x[1]+'</span></div>').join('');
+document.getElementById('outsideRows').innerHTML=archiveTitle('Saídas e encerramentos',true)+archiveTitle('Histórico, espera e pontuais',false);
+document.getElementById('tab-current').addEventListener('click',()=>showArchive(false));
+document.getElementById('tab-outside').addEventListener('click',()=>showArchive(true));
 statStrip();
 renderRows();
 </script>

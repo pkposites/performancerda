@@ -269,6 +269,26 @@
 
   ::-webkit-scrollbar{width:8px;}
   ::-webkit-scrollbar-thumb{background:#cfd4e2;border-radius:8px;}
+
+  /* Carteira em largura total, com detalhe sob a linha selecionada. */
+  .clients-grid{grid-template-columns:minmax(0,1fr)}
+  .clients-grid .rows{max-height:none;overflow:visible}
+  .clients-grid .row{width:100%;text-align:left;font:inherit;color:inherit;border:0;border-bottom:1px solid var(--border);background-color:transparent}
+  .clients-grid .row:hover{background-color:var(--bg-soft)}
+  .clients-grid .row.selected{background:var(--green-bg)}
+  .clients-grid .row:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+  .row-badges{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+  .row-chevron{width:8px;height:8px;margin:0 4px 3px 5px;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);flex:none}
+  .row[aria-expanded="true"] .row-chevron{transform:rotate(225deg);margin-bottom:-3px}
+  .client-detail{min-height:0;box-shadow:none;border:0;border-bottom:1px solid var(--border);border-radius:0;background:#fff}
+  .client-detail[hidden]{display:none!important}
+  @media(max-width:590px){
+    .clients-grid .row{grid-template-columns:minmax(0,1fr) auto;gap:7px 9px;padding:11px 12px}
+    .row-badges{grid-column:2;grid-row:1;flex-wrap:wrap}
+    .row-meta{grid-column:1 / -1;text-align:left;white-space:normal}
+    .row-name b{white-space:normal}
+    .client-detail{padding:14px}
+  }
 </style>
 </head>
 <body>
@@ -286,25 +306,13 @@
 
   <div id="statStrip"></div>
 
-  <!-- RESUMO EXECUTIVO -->
-  <div class="list-card" style="margin-bottom:18px;">
-    <div class="list-head" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-      <div>
-        <h3>Resumo da carteira</h3>
-        <span>Visão agregada da saúde da carteira — o detalhe de cada cliente está no card dele</span>
-      </div>
-      <button id="toggleSummaryBtn" class="nav-btn" style="font-size:12px;padding:6px 12px;">Recolher</button>
-    </div>
-    <div id="summaryPanel" style="overflow-x:auto;"></div>
-  </div>
-
   <!-- CLIENTES -->
   <section class="view active" id="view-clients">
     <div class="clients-grid">
       <div class="list-card">
         <div class="list-head">
           <h3>Carteira de clientes</h3>
-          <span>Toque em um cliente para ver o detalhamento · ordenado por score de saúde (pior primeiro)</span>
+          <span>Clique em um cliente para abrir ou recolher os detalhes.</span>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
             <input type="text" id="searchInput" placeholder="Buscar cliente..." style="flex:1;min-width:120px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:'Inter',sans-serif;font-size:13px;background:var(--bg-soft);color:var(--text);">
             <select id="sortSelect" style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:'Inter',sans-serif;font-size:12.5px;background:var(--bg-soft);color:var(--text);">
@@ -321,7 +329,6 @@
         </div>
         <div class="rows" id="rows"></div>
       </div>
-      <div class="detail" id="detail"></div>
     </div>
   </section>
 
@@ -746,98 +753,6 @@ function avgThermometer(){
 // segue sendo o maior gargalo do dia a dia da agência, e a saída repentina
 // de alguns clientes neste fim de ano é leitura de mercado (fechamento de
 // ciclo + confusão generalizada com o movimento de IA), não falha nossa.
-let summaryCollapsed = false;
-
-// Resumo executivo: visão agregada da saúde geral da carteira (gráfico),
-// não repete o dado individual de cada cliente — isso já está no card de
-// cada um. Só duas barras empilhadas: distribuição por bucket de saúde e
-// distribuição de tendência.
-function stackedBar(segments){
-  const total = segments.reduce((a,s)=>a+s.n,0) || 1;
-  const bars = segments.filter(s=>s.n>0).map(s=>
-    `<div style="width:${(s.n/total*100).toFixed(2)}%;background:${s.color};" title="${s.label}: ${s.n}"></div>`
-  ).join('');
-  const legend = segments.map(s=>
-    `<div class="summary-legend-item"><span class="dot" style="background:${s.color}"></span>${s.label} <b>${s.n}</b></div>`
-  ).join('');
-  return `<div class="summary-stack">${bars}</div><div class="summary-legend">${legend}</div>`;
-}
-
-// Categoriza o gargalo real de cada cliente a partir do texto já registrado
-// (o que foi falado na sabatina) — não é um campo novo, é leitura do que já
-// existe em client.gargalo. Clientes de saída entram em "mercado" mesmo sem
-// gargalo de texto, porque a causa ali é de contexto, não de relação.
-function classifyGargalo(client){
-  if(client.saindo) return 'mercado';
-  if(!client.gargalo) return null;
-  const t = client.gargalo.toLowerCase();
-  if(/direitos autorais|marca/.test(t)) return 'marca';
-  if(/comunicaç|interlocutor|comportamento/.test(t)) return 'comunicacao';
-  if(/comercial|precificaç|preço/.test(t)) return 'comercial';
-  if(/dado de vendas|desempenho\/vendas|vendas/.test(t)) return 'vendas';
-  return 'outro';
-}
-const GARGALO_CATEGORIAS = [
-  {key:'comunicacao', label:'Comunicação', color:'var(--red)'},
-  {key:'comercial', label:'Comercial do cliente', color:'var(--amber)'},
-  {key:'vendas', label:'Falta de dado de vendas', color:'var(--blue)'},
-  {key:'marca', label:'Marca / direitos autorais', color:'var(--pink)'},
-  {key:'mercado', label:'Mercado (fim de ano + IA)', color:'var(--violet)'},
-  {key:'outro', label:'Outro', color:'var(--text-faint)'},
-];
-
-function renderSummaryPanel(){
-  const el = document.getElementById('summaryPanel');
-  if(summaryCollapsed){ el.innerHTML=''; return; }
-  const list = CLIENTS;
-
-  const healthSegs = HEALTH_BUCKETS.map(b=>({
-    label:b.label, color:b.color, n:list.filter(c=>healthBucket(c)===b.key).length,
-  }));
-
-  const trendCounts = {up:0, stable:0, down:0, sem:0};
-  list.forEach(c=>{
-    const t = displayTrend(c);
-    if(!t) trendCounts.sem++; else trendCounts[t.dir]++;
-  });
-  const trendSegs = [
-    {label:'▲ Crescimento', color:'var(--green)', n:trendCounts.up},
-    {label:'● Estável', color:'var(--text-faint)', n:trendCounts.stable},
-    {label:'▼ Queda', color:'var(--red)', n:trendCounts.down},
-    {label:'Sem dado', color:'var(--bg-soft)', n:trendCounts.sem},
-  ];
-
-  const semGargalo = list.filter(c=>!classifyGargalo(c)).length;
-  const gargaloSegs = [
-    ...GARGALO_CATEGORIAS.map(g=>({label:g.label, color:g.color, n:list.filter(c=>classifyGargalo(c)===g.key).length})),
-    {label:'Sem gargalo ativo', color:'var(--green-bg)', n:semGargalo},
-  ];
-
-  el.innerHTML = `
-    <div class="summary-charts">
-      <div class="summary-chart-col">
-        <div class="summary-chart-title">Saúde geral da carteira</div>
-        ${stackedBar(healthSegs)}
-      </div>
-      <div class="summary-chart-col">
-        <div class="summary-chart-title">Tendência geral da carteira</div>
-        ${stackedBar(trendSegs)}
-      </div>
-    </div>
-    <div class="summary-charts" style="grid-template-columns:1fr;border-top:1px solid var(--border);">
-      <div class="summary-chart-col">
-        <div class="summary-chart-title">Gargalos identificados na carteira</div>
-        ${stackedBar(gargaloSegs)}
-        <p style="font-size:12.5px;color:var(--text-soft);line-height:1.5;margin:10px 0 0;">
-          Comunicação continua sendo o maior gargalo do dia a dia da agência. Além disso, estamos num momento de mercado
-          complicado — fim de ano somado à percepção de que o movimento de IA torna profissionais desnecessários —
-          e isso tem afetado as relações de forma geral, já gerando saída de clientes independente de bons resultados.
-        </p>
-      </div>
-    </div>`;
-}
-
-
 function statStrip(){
   const total = CLIENTS.length;
   const retomando = CLIENTS.filter(c=>c.presence==='retomando').length;
@@ -887,12 +802,12 @@ function statStrip(){
   `;
 }
 
-let selectedName = CLIENTS[0].name;
+let selectedName = null;
 let sortMode = 'healthAsc';
 let searchTerm = '';
 let onlyTrafficDrop = false;
 
-function getSelectedClient(){ return CLIENTS.find(c=>c.name===selectedName) || CLIENTS[0]; }
+function getSelectedClient(){ return CLIENTS.find(c=>c.name===selectedName); }
 
 // "Queda de tráfego" olha só pra tendência do resultado de campanha
 // (metricTrend, puxado da Meta) — não entra presença, gargalo nem
@@ -945,10 +860,11 @@ function healthBucket(client){
 function renderRows(){
   const wrap = document.getElementById('rows');
   const list = sortedFilteredClients();
+  if (!list.some(c=>c.name===selectedName)) selectedName = null;
   if(!list.length){
     const msg = onlyTrafficDrop
       ? 'Nenhum cliente com queda de tráfego no período — carteira estável do lado de campanha.'
-      : `Nenhum cliente encontrado para "${searchTerm}".`;
+      : 'Nenhum cliente encontrado para essa busca.';
     wrap.innerHTML = `<div style="padding:24px 18px;color:var(--text-faint);font-size:13px;">${msg}</div>`;
     return;
   }
@@ -974,26 +890,28 @@ function renderRows(){
       : trend.dir==='up'
       ? `<span class="presence-tag" style="color:var(--green);background:var(--green-bg);" title="Tendência considerando a trajetória do cliente, não só o último mês">▲ ${Math.round(trend.pct)}%</span>`
       : `<span class="presence-tag" style="color:var(--red);background:var(--red-bg);" title="Tendência considerando a trajetória do cliente, não só o último mês">▼ ${Math.round(Math.abs(trend.pct))}%</span>`;
+    const clientId = CLIENTS.indexOf(c);
+    const opened = c.name===selectedName;
     return `
       ${bucketHeader}
-      <div class="row ${c.name===selectedName?'selected':''} ${c.saindo?'saindo':''}" data-name="${c.name}">
-        <div class="row-name">
+      <button type="button" class="row ${opened?'selected':''} ${c.saindo?'saindo':''}" data-client="${clientId}" id="client-row-${clientId}" aria-expanded="${opened}" aria-controls="detail-${clientId}">
+        <span class="row-name">
           <span class="dot" style="background:${h.color}"></span>
           <b>${c.name}</b>
           ${c.saindo ? `<span title="${c.saindoLabel || 'Cliente de saída'}">🚪</span>` : ''}
-        </div>
-        <div class="row-meta">${metricSummary}</div>
-        <div style="display:flex;gap:6px;align-items:center;">
+        </span>
+        <span class="row-meta">${metricSummary}</span>
+        <span class="row-badges">
           ${trendBadge}
           ${scoreBadge}
           <span class="presence-tag" style="color:${p.color};background:${p.bg}">${p.label}</span>
-        </div>
-      </div>
+          <span class="row-chevron" aria-hidden="true"></span>
+        </span>
+      </button>
+      <section class="detail client-detail" id="detail-${clientId}" aria-labelledby="client-row-${clientId}" ${opened?'':'hidden'}></section>
     `;
   }).join('');
-  wrap.querySelectorAll('.row').forEach(r=>{
-    r.addEventListener('click', ()=>{ selectedName = r.dataset.name; renderRows(); renderDetail(); });
-  });
+  renderDetail();
 }
 
 function sparkline3m(m){
@@ -1087,10 +1005,12 @@ function renderGoogleCard(google){
 
 function renderDetail(){
   const c = getSelectedClient();
+  if (!c) return;
   const term = computeThermometer(c);
   const h = healthTier(term.total);
   const p = PRESENCE[c.presence];
-  const el = document.getElementById('detail');
+  const el = document.getElementById(`detail-${CLIENTS.indexOf(c)}`);
+  if (!el) return;
   const semVenda = !hasSalesData(c);
 
   const noteCardHtml = c.note
@@ -1179,23 +1099,25 @@ function renderDetail(){
   });
 }
 
-document.getElementById('searchInput').addEventListener('input', e=>{ searchTerm = e.target.value; renderRows(); renderSummaryPanel(); });
-document.getElementById('sortSelect').addEventListener('change', e=>{ sortMode = e.target.value; renderRows(); renderSummaryPanel(); });
-document.getElementById('quedaTrafegoToggle').addEventListener('change', e=>{ onlyTrafficDrop = e.target.checked; renderRows(); renderSummaryPanel(); });
-document.getElementById('toggleSummaryBtn').addEventListener('click', function(){
-  summaryCollapsed = !summaryCollapsed;
-  this.textContent = summaryCollapsed ? 'Expandir' : 'Recolher';
-  renderSummaryPanel();
+document.getElementById('rows').addEventListener('click', event=>{
+  const row = event.target.closest('button[data-client]');
+  if (!row) return;
+  const id = Number(row.dataset.client);
+  const client = CLIENTS[id];
+  if (!client) return;
+  selectedName = selectedName===client.name ? null : client.name;
+  renderRows();
+  document.getElementById('client-row-'+id)?.focus({preventScroll:true});
 });
+document.getElementById('searchInput').addEventListener('input', e=>{ searchTerm = e.target.value; renderRows(); });
+document.getElementById('sortSelect').addEventListener('change', e=>{ sortMode = e.target.value; renderRows(); });
+document.getElementById('quedaTrafegoToggle').addEventListener('change', e=>{ onlyTrafficDrop = e.target.checked; renderRows(); });
 
 // ------------------------------------------------------------------
 // INIT
 // ------------------------------------------------------------------
-selectedName = sortedFilteredClients()[0].name;
 statStrip();
-renderSummaryPanel();
 renderRows();
-renderDetail();
 </script>
 </body>
 </html>

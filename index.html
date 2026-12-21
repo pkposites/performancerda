@@ -289,6 +289,32 @@
     .row-name b{white-space:normal}
     .client-detail{padding:14px}
   }
+
+  /* Paleta funcional do RDA: grupos e detalhes */
+  [data-bucket="bem"]{--group-ink:#135840;--group-accent:#32a078;--group-fill:#d9f0e6;--group-row:#f1faf6}
+  [data-bucket="atencao"]{--group-ink:#704700;--group-accent:#d68e24;--group-fill:#ffebbf;--group-row:#fffaf0}
+  [data-bucket="critico"]{--group-ink:#8b2144;--group-accent:#d45b7b;--group-fill:#f9dce7;--group-row:#fff5f8}
+  [data-bucket="saida"]{--group-ink:#3e4b63;--group-accent:#7c8aa6;--group-fill:#e3e9f3;--group-row:#f4f6fa}
+  .bucket-head[data-bucket]{background:var(--group-fill);color:var(--group-ink);border-left:5px solid var(--group-accent);padding:9px 13px;font-size:12px}
+  .clients-grid .row[data-bucket]{background:var(--group-row);border-left:5px solid var(--group-accent);padding-left:13px}
+  .clients-grid .row[data-bucket]:hover,.clients-grid .row[data-bucket].selected{background:var(--group-fill)}
+  .clients-grid .row[data-bucket].selected .row-name b{color:var(--group-ink)}
+  .client-detail{border-left:5px solid #adb8d0}
+  .results-block{border:1px solid #c2d7f8;border-left:4px solid #507fce;background:#eef5ff;border-radius:var(--radius-md);padding:13px;margin:0 0 15px}
+  .results-block h3{margin:0 0 10px;font-size:14px;color:#214d8a}
+  .results-block .metric-grid{margin:0}
+  .results-block .metric-card{background:#fff;border-color:#d6e4fa}
+  .results-block .metric-card .eyebrow{color:#325484}
+  .client-detail .info-presence{background:#f2f4f8;border-color:#d6dce6}
+  .client-detail .info-presence .eyebrow{color:#49546a}
+  .client-detail .info-bottleneck{background:#fff0f3;border-color:#f3c8d2;border-left:4px solid #cb5476}
+  .client-detail .info-bottleneck .eyebrow{color:#8c2849}
+  .client-detail .info-opportunity{background:#f4eeff;border-color:#ddd0f7;border-left:4px solid #8862cb}
+  .client-detail .info-opportunity .eyebrow{color:#62409e}
+  .client-detail .info-card.empty p{color:#576075}
+  .client-detail .next-step{background:#e3f7ed;border-color:#addac5;border-left:4px solid #39916b}
+  .client-detail .next-step .eyebrow{color:#1c6043}
+  @media(max-width:590px){.clients-grid .row[data-bucket]{padding-left:9px}.results-block{padding:10px}}
 </style>
 </head>
 <body>
@@ -873,7 +899,7 @@ function renderRows(){
     const bucket = healthBucket(c);
     const bucketDef = HEALTH_BUCKETS.find(b=>b.key===bucket);
     const bucketHeader = bucket!==lastBucket
-      ? `<div class="bucket-head" style="color:${bucketDef.color};">${bucketDef.label} <span class="num">(${list.filter(x=>healthBucket(x)===bucket).length})</span></div>`
+      ? `<div class="bucket-head" data-bucket="${bucket}">${bucketDef.label} <span class="num">(${list.filter(x=>healthBucket(x)===bucket).length})</span></div>`
       : '';
     lastBucket = bucket;
     const term = computeThermometer(c);
@@ -894,7 +920,7 @@ function renderRows(){
     const opened = c.name===selectedName;
     return `
       ${bucketHeader}
-      <button type="button" class="row ${opened?'selected':''} ${c.saindo?'saindo':''}" data-client="${clientId}" id="client-row-${clientId}" aria-expanded="${opened}" aria-controls="detail-${clientId}">
+      <button type="button" class="row ${opened?'selected':''} ${c.saindo?'saindo':''}" data-client="${clientId}" data-bucket="${bucket}" id="client-row-${clientId}" aria-expanded="${opened}" aria-controls="detail-${clientId}">
         <span class="row-name">
           <span class="dot" style="background:${h.color}"></span>
           <b>${c.name}</b>
@@ -1068,19 +1094,19 @@ function renderDetail(){
     ${metaHtml}
     ${googleHtml}
 
-    <div class="info-card" style="margin-bottom:16px;">
+    <div class="info-card info-presence" style="margin-bottom:16px;">
       <div class="eyebrow"><span class="icon-round" style="width:18px;height:18px;background:var(--violet-bg);color:var(--violet);">${ICON.users}</span>Presença do cliente</div>
       <p>${c.presenceNote}</p>
     </div>
 
-    ${metricsHtml}
+    <div class="results-block"><h3>Resultados de campanha</h3>${metricsHtml}</div>
 
     <div class="info-pair">
-      <div class="info-card ${!c.gargalo ? 'empty' : ''}">
+      <div class="info-card info-bottleneck ${!c.gargalo ? 'empty' : ''}">
         <div class="eyebrow"><span class="icon-round" style="width:18px;height:18px;background:var(--red-bg);color:var(--red);">${ICON.alert}</span>Gargalo</div>
         ${gargaloHtml}
       </div>
-      <div class="info-card ${!c.oportunidade ? 'empty' : ''}">
+      <div class="info-card info-opportunity ${!c.oportunidade ? 'empty' : ''}">
         <div class="eyebrow"><span class="icon-round" style="width:18px;height:18px;background:var(--pink-bg);color:var(--pink);">${ICON.bulb}</span>Oportunidade</div>
         ${oportunidadeHtml}
       </div>

@@ -347,6 +347,69 @@
   .archive-row:last-child{border-bottom:0}
   .tab-btn:focus-visible{outline:2px solid #4572a0;outline-offset:2px}
   @media(max-width:590px){.rda-tabs{width:100%;justify-content:space-between}.rda-tabs .tab-btn{padding:8px 9px;font-size:12px}}
+
+  /* Modo reunião · acabamento de ferramenta */
+  :root{--bg:#f2f5f9;--card:#fff;--bg-soft:#f0f3f8;--text:#17253a;--text-soft:#495b72;--text-faint:#52647c;--border:#dbe2ec;--shadow:0 1px 3px rgba(22,38,61,.07);--radius-lg:11px;--radius-md:9px;--green:#23634e;--green-bg:#eef2f4;--red:#9d3454;--red-bg:#f8edf1;--amber:#765b2a;--amber-bg:#f7f3e9}
+  body{background:#eef2f7;font-family:'Inter',system-ui,sans-serif}
+  .app{padding-top:22px}
+  .topbar{background:#192c48;padding:16px 19px;border:1px solid #263b58;border-radius:11px;margin-bottom:13px;box-shadow:var(--shadow)}
+  .brand-mark{box-shadow:none}
+  .brand-text h1{color:#fff}
+  .brand-text p{color:#d0dced}
+  .rda-tabs{background:#263d5d;border-color:#405775;box-shadow:none}
+  .rda-tabs .tab-btn{color:#e8eef7}
+  .rda-tabs .tab-btn.active{background:#f8fafc;color:#172c48}
+  .rda-tabs .tab-btn:not(.active):hover{background:#3d5574;color:#fff}
+  .reference-note{color:#495d76;margin:0 0 11px;font-size:13px}
+  .work-overview{margin-bottom:12px;background:#fff;border:1px solid var(--border);border-radius:9px}
+  .work-overview summary,.work-technical summary{padding:10px 14px;cursor:pointer;font-size:13px;color:#354e6e;font-weight:650}
+  .work-overview #statStrip{padding:0 12px}
+  .work-overview[open]{padding-bottom:4px}
+  .bucket-head[data-bucket]{background:#edf2f8;color:#465c78;border-left:0;border-top:1px solid var(--border);padding:9px 17px}
+  .clients-grid .row[data-bucket]{background:#fff;border-left:0;padding-left:17px}
+  .clients-grid .row[data-bucket]:hover{background:#f4f7fb}
+  .clients-grid .row[data-bucket].selected{background:#eff4fb;box-shadow:inset 3px 0 #55769e}
+  .clients-grid .row[data-bucket].selected .row-name b{color:#244161}
+  .clients-grid .row-meta{font-size:13px}
+  .client-detail{padding:22px;border-left:3px solid #7692b3;background:#f9fbfe}
+  .work-detail-head{margin-bottom:13px;align-items:center}
+  .work-detail-head h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.035em}
+  .work-kicker{margin:0 0 2px;color:#4d6280;font-size:12px}
+  .work-status{background:#edf2f8;color:#36506e;border:1px solid #d6e0ec}
+  .work-chart{border:1px solid #d4ddeb;border-radius:10px;background:#fff;padding:15px 17px;margin-bottom:13px}
+  .work-chart-toolbar{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e5ebf3;padding-bottom:10px}
+  .work-chart-toolbar h3{margin:0;font-size:18px}
+  .work-chart-toolbar p{margin:3px 0 0;font-size:13px;color:#51627a}
+  .work-chart-toolbar label{font-size:12px;color:#415873}
+  .work-chart-toolbar select{display:block;margin-top:3px;border:1px solid #cdd8e7;border-radius:7px;background:#f8fafd;color:#1f3450;padding:7px 10px;max-width:100%;font:inherit;font-size:13px}
+  .chart-headline{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:11px 0 4px}
+  .direction{color:#485d79;background:#edf1f7;border-radius:6px;padding:4px 8px;font-size:14px;font-weight:750}
+  .direction.up{color:#245e4c;background:#eef5f2}
+  .direction.down{color:#91314b;background:#f8edf1}
+  .chart-period,.chart-foot,.chart-empty{font-size:13px;color:#50627b}
+  .chart-empty{font-size:15px;padding:16px 0;margin:0}
+  .chart-viewport svg{display:block;width:100%;height:auto;max-height:280px}
+  .chart-grid{stroke:#dce5f1;stroke-width:1}
+  .chart-bar{fill:#aabbd3}.chart-bar.latest-bar{fill:#365d87}
+  .chart-axis{fill:#4d627f;font:13px Inter,system-ui,sans-serif}
+  .chart-value{fill:#203958;font:700 15px Inter,system-ui,sans-serif}
+  .chart-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-top:1px solid #e4eaf3;padding-top:8px}
+  .chart-values div{display:flex;gap:5px;flex-wrap:wrap;align-items:baseline;justify-content:center;font-size:13px;color:#415772}
+  .chart-values b{color:#1d3553;font-size:15px}
+  .chart-foot{margin:9px 0 0}
+  .meeting-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .talk-card{padding:14px 15px;background:#fff;border:1px solid #d9e2ee;border-top:3px solid #8297b1;border-radius:9px}
+  .talk-card.bottleneck{border-top-color:#a45269}
+  .talk-card.opportunity{border-top-color:#557dab}
+  .talk-card.positive{border-top-color:#477965}
+  .talk-card h3{margin:0 0 7px;display:flex;align-items:center;gap:7px;font-size:15px}
+  .talk-card p,.work-next p{font-size:14px;margin:0;color:#40546c;line-height:1.55}
+  .work-next{display:flex;gap:9px;align-items:baseline;padding:11px 0;margin:5px 0;color:#2b4d72}
+  .work-technical{background:#fff;border:1px solid #d9e2ee;border-radius:8px;margin-top:6px}
+  .work-technical-inner{padding:0 13px 12px}
+  .work-technical-inner .meta-card,.work-technical-inner .info-presence,.work-technical-inner .results-block{margin-top:10px}
+  .footer-bar{color:#50627b}
+  @media(max-width:680px){.meeting-cards{grid-template-columns:1fr}.client-detail{padding:11px}.work-chart{padding:10px}.chart-values div{display:grid;text-align:center}.topbar{padding:12px}}
 </style>
 </head>
 <body>
@@ -363,7 +426,7 @@
     <nav class="tabs rda-tabs" aria-label="Visões da carteira"><button class="tab-btn active" type="button" id="tab-current" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h8"/></svg>Carteira atual</button><button class="tab-btn" type="button" id="tab-outside" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="5" rx="1"/><path d="M6 9v11h12V9M10 13h4"/></svg>Saídas e histórico</button></nav>
   </div>
 
-  <div id="statStrip"></div>
+  <details id="technical-overview" class="work-overview"><summary>Indicadores gerais de referência</summary><div id="statStrip"></div></details>
 
   <!-- CLIENTES -->
   <section class="view active" id="view-clients">
@@ -893,8 +956,8 @@ function getSelectedClient(){ return CLIENTS.find(c=>c.name===selectedName); }
 // (metricTrend, puxado da Meta) — não entra presença, gargalo nem
 // nenhum fator de relacionamento aqui, de propósito.
 function isTrafficDrop(client){
-  const trend = metricTrend(client);
-  return trend !== null && trend < 0;
+  const m = client.metrics[mainMetricIndex(client)];
+  return !!m && labelDirection(m.jun,m.jul)[1]==='down';
 }
 
 function sortedFilteredClients(){
@@ -961,17 +1024,13 @@ function renderRows(){
     const term = computeThermometer(c);
     const h = healthTier(term.total);
     const p = PRESENCE[c.presence];
-    const mainMetric = c.metrics[0];
+    const mainMetric = c.metrics[mainMetricIndex(c)];
     const metricSummary = mainMetric
       ? `${mainMetric.label}: ${fmtNum(mainMetric.jul)}`
       : (c.note ? c.note.text : (c.noReference?'Sem comparativo confirmado':'Sem atividade no recorte'));
     const scoreBadge = c.noReference ? '' : `<span class="presence-tag" style="color:${h.color};background:${h.bg}" title="Termômetro (Relação ${term.relacao} · Tráfego ${term.trafego})">${term.total}</span>`;
-    const trend = displayTrend(c);
-    const trendBadge = !trend ? '' : trend.dir==='stable'
-      ? `<span class="presence-tag" style="color:var(--text-soft);background:var(--bg-soft);" title="Tendência considerando a trajetória do cliente, não só o último mês">Estável</span>`
-      : trend.dir==='up'
-      ? `<span class="presence-tag" style="color:var(--green);background:var(--green-bg);" title="Tendência considerando a trajetória do cliente, não só o último mês">+${Math.round(trend.pct)}%</span>`
-      : `<span class="presence-tag" style="color:var(--red);background:var(--red-bg);" title="Tendência considerando a trajetória do cliente, não só o último mês">−${Math.round(Math.abs(trend.pct))}%</span>`;
+    const [direction,dir,variation] = mainMetric ? labelDirection(mainMetric.jun,mainMetric.jul) : ['Sem comparação','flat',''];
+    const trendBadge = variation ? `<span class="presence-tag direction ${dir}" title="Variação do indicador exibido: setembro × agosto de 2026">${direction} · ${variation}</span>` : '';
     const clientId = CLIENTS.indexOf(c);
     const opened = c.name===selectedName;
     return `
@@ -1085,6 +1144,38 @@ function renderGoogleCard(google){
     </div>`;
 }
 
+
+const periodLabels=['Julho','Agosto','Setembro'];
+const showChartNumber=v=>Number.isFinite(v)?fmtNum(v):'—';
+const safeChart=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mainMetricIndex(c){
+ const a=c.metrics, comparable=m=>Number.isFinite(m.jun)&&Number.isFinite(m.jul);
+ const j=a.findIndex(m=>comparable(m)&&/mensag|conversa|lead/i.test(m.label));
+ return j>=0?j:Math.max(0,a.findIndex(comparable));
+}
+function labelDirection(a,b){
+ if(!Number.isFinite(a)||!Number.isFinite(b))return ['Sem comparação','flat',''];
+ if(a===0&&b===0)return ['Sem volume','flat','0 → 0'];
+ if(a===0)return ['Partiu de zero','flat','0 → '+fmtNum(b)];
+ const p=(b-a)/a*100;
+ return [p>0?'Em alta':p<0?'Em queda':'Estável',p>0?'up':p<0?'down':'flat',(p>0?'+':p<0?'−':'')+Math.abs(p).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'];
+}
+function talkingChart(c,index){
+ const m=c.metrics[index]; if(!m)return '<p class="chart-empty">Comparativo em verificação. Não há série confirmada para este cliente no painel.</p>';
+ const vals=[m.ago,m.jun,m.jul], observed=vals.filter(Number.isFinite), [name,dir,delta]=labelDirection(m.jun,m.jul);
+ const peak=Math.max(1,...observed), magnitude=10**Math.floor(Math.log10(peak/4)), step=Math.max(1,Math.ceil(peak/4/magnitude)*magnitude), top=4*step;
+ const x=i=>130+i*198, y=v=>176-v/top*139, shortNum=new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1});
+ const grid=[0,1,2,3,4].map(i=>'<line x1="54" x2="625" y1="'+y(step*i)+'" y2="'+y(step*i)+'" class="chart-grid"/><text class="chart-axis" x="49" y="'+(y(step*i)+4)+'" text-anchor="end">'+shortNum.format(step*i)+'</text>').join('');
+ const bars=vals.map((v,i)=>'<g><text class="chart-axis" x="'+x(i)+'" y="202" text-anchor="middle">'+periodLabels[i]+'</text>'+(Number.isFinite(v)?'<rect class="chart-bar '+(i===2?'latest-bar':'')+'" x="'+(x(i)-30)+'" y="'+Math.min(175,y(v))+'" width="60" height="'+Math.max(1,176-y(v))+'" rx="3"/><text class="chart-value" x="'+x(i)+'" y="'+(y(v)-8)+'" text-anchor="middle">'+fmtNum(v)+'</text>':'<text class="chart-axis" x="'+x(i)+'" y="160" text-anchor="middle">Sem dado</text>')+'</g>').join('');
+ const summary=periodLabels.map((label,i)=>'<div><span>'+label+'</span><b>'+showChartNumber(vals[i])+'</b></div>').join('');
+ const svg=observed.length>=2?'<div class="chart-viewport"><svg viewBox="0 0 646 212" role="img" aria-label="'+safeChart(m.label)+'">'+grid+bars+'</svg></div>':'<p class="chart-empty">Histórico insuficiente para traçar uma tendência.</p>';
+ return '<div class="chart-headline"><span class="direction '+dir+'">'+name+(delta?' · '+delta:'')+'</span><span class="chart-period">Setembro × agosto de 2026</span></div>'+svg+'<div class="chart-values">'+summary+'</div>'+(Number.isFinite(m.cost)?'<p class="chart-foot">Custo por resultado na referência: <b>'+m.cost.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+'</b></p>':'');
+}
+function positiveRead(c){
+ const m=c.metrics.find(v=>Number.isFinite(v.jun)&&Number.isFinite(v.jul)&&v.jul>v.jun);
+ return m?'<p><b>'+safeChart(m.label)+'</b> subiu de '+fmtNum(m.jun)+' para '+fmtNum(m.jul)+' no recorte histórico.</p>':'<p>Sem destaque quantitativo confirmado no recorte.</p>';
+}
+
 function renderDetail(){
   const c = getSelectedClient();
   if (!c) return;
@@ -1128,51 +1219,40 @@ function renderDetail(){
        </div>`
     : '';
 
+
+  const metricIndex=mainMetricIndex(c), clientIdx=CLIENTS.indexOf(c);
   el.innerHTML = `
-    <div class="detail-head">
-      <div>
-        <h2>${c.name}</h2>
-        ${c.noReference ? '<span class="health-pill pending-read">Termômetro não calculado</span>' : `<span class="health-pill clickable" id="termPill" style="color:${h.color};background:${h.bg}" title="Clique para ver o porquê do score">${h.label} · Termômetro ${term.total}</span>`}
+    <div class="detail-head work-detail-head">
+      <div><p class="work-kicker">Desempenho do cliente</p><h2>${c.name}</h2></div>
+      <span class="presence-tag work-status">${c.status || p.label}</span>
+    </div>
+    <section class="work-chart" aria-labelledby="chart-heading-${clientIdx}">
+      <div class="work-chart-toolbar"><div><h3 id="chart-heading-${clientIdx}">Evolução de resultados</h3><p>Julho a setembro de 2026 · referência histórica</p></div>
+      ${c.metrics.length ? `<label for="metric-select-${clientIdx}">Indicador<select id="metric-select-${clientIdx}">${c.metrics.map((m,i)=>`<option value="${i}" ${i===metricIndex?'selected':''}>${safeChart(m.label)}</option>`).join('')}</select></label>` : ''}</div>
+      <div id="chart-body-${clientIdx}" aria-live="polite">${talkingChart(c,metricIndex)}</div>
+    </section>
+    <div class="meeting-cards">
+      <section class="talk-card bottleneck"><h3>${ICON.alert} Gargalo</h3>${c.gargalo||c.gargaloNote?gargaloHtml:'<p>Sem gargalo confirmado neste recorte.</p>'}</section>
+      <section class="talk-card opportunity"><h3>${ICON.bulb} Oportunidades</h3>${c.oportunidade?oportunidadeHtml:'<p>Sem oportunidade registrada nesta referência.</p>'}</section>
+      <section class="talk-card positive"><h3>${ICON.chart} Pontos positivos</h3>${positiveRead(c)}</section>
+    </div>
+    ${c.proximo?`<div class="work-next">${ICON.flag}<div><b>Próximo passo</b><p>${c.proximo}</p></div></div>`:''}
+    <details class="work-technical">
+      <summary>Dados técnicos e contexto histórico</summary>
+      <div class="work-technical-inner">
+        ${c.noReference ? '<span class="health-pill pending-read">Termômetro não calculado</span>' : `<button type="button" class="health-pill clickable work-status" id="termPill">${h.label} · Termômetro ${term.total}</button>`}
         ${trendPill}
-        ${semVenda ? `<span class="health-pill" style="color:var(--amber);background:var(--amber-bg);margin-left:6px;">Sem dado de venda</span>` : ''}
-        ${c.saindo ? `<span class="health-pill" style="color:#fff;background:var(--text-soft);margin-left:6px;">${c.saindoLabel || 'Cliente de saída'}</span>` : ''}
-        <div class="invest-line"><strong>Investimento:</strong> ${c.invest}</div>
-        ${c.noReference ? '' : `<div class="invest-line" style="margin-top:2px;">
-          <strong>Relação (manual):</strong> ${term.relacao} &nbsp;·&nbsp;
-          <strong>Tráfego (Meta, automático):</strong> ${term.trafego}
-        </div>`}
+        ${semVenda ? '<span class="health-pill work-status">Sem dado de venda</span>' : ''}
+        <div class="invest-line"><strong>Investimento de referência:</strong> ${c.invest}</div>
+        ${c.noReference ? '' : `<div class="invest-line"><strong>Relação:</strong> ${term.relacao} · <strong>Tráfego:</strong> ${term.trafego}</div>`}
+        ${commAlertHtml}${metaHtml}${googleHtml}
+        <div class="info-card info-presence"><div class="eyebrow">${ICON.users} Presença do cliente</div><p>${c.presenceNote}</p></div>
+        <div class="results-block"><h3>Métricas detalhadas</h3>${metricsHtml}</div>
       </div>
-      <span class="presence-tag" style="color:${p.color};background:${p.bg}">${p.label}</span>
-    </div>
-
-    ${commAlertHtml}
-
-    ${metaHtml}
-    ${googleHtml}
-
-    <div class="info-card info-presence" style="margin-bottom:16px;">
-      <div class="eyebrow"><span class="icon-round" style="width:18px;height:18px;background:var(--violet-bg);color:var(--violet);">${ICON.users}</span>Presença do cliente</div>
-      <p>${c.presenceNote}</p>
-    </div>
-
-    <div class="results-block"><h3>Resultados de campanha</h3>${metricsHtml}</div>
-
-    <div class="info-pair">
-      <div class="info-card info-bottleneck ${!c.gargalo ? 'empty' : ''}">
-        <div class="eyebrow"><span class="icon-round" style="width:18px;height:18px;background:var(--red-bg);color:var(--red);">${ICON.alert}</span>Gargalo</div>
-        ${gargaloHtml}
-      </div>
-      <div class="info-card info-opportunity ${!c.oportunidade ? 'empty' : ''}">
-        <div class="eyebrow"><span class="icon-round" style="width:18px;height:18px;background:var(--pink-bg);color:var(--pink);">${ICON.bulb}</span>Oportunidade</div>
-        ${oportunidadeHtml}
-      </div>
-    </div>
-
-    <div class="next-step">
-      <div class="eyebrow">${ICON.flag} Próximo passo</div>
-      <p>${c.proximo}</p>
-    </div>
+    </details>
   `;
+  const metricSelect=document.getElementById('metric-select-'+clientIdx);
+  if(c.metrics.length&&metricSelect)metricSelect.addEventListener('change',()=>{document.getElementById('chart-body-'+clientIdx).innerHTML=talkingChart(c,Number(metricSelect.value));});
 
   const termPill = document.getElementById('termPill');
   const commAlert = document.getElementById('commAlert');
@@ -1204,7 +1284,7 @@ function showArchive(on){
  a.setAttribute('aria-pressed', String(!on)); b.setAttribute('aria-pressed',String(on));
  const v=document.getElementById('view-clients'), w=document.getElementById('view-outside');
  v.hidden=on; w.hidden=!on; v.classList.toggle('active',!on); w.classList.toggle('active',on);
- document.getElementById('statStrip').hidden=on;
+ document.getElementById('technical-overview').hidden=on;
 }
 const archiveTitle=(label,exit)=>'<h4 class="archive-heading">'+label+'</h4>'+OUTSIDE.filter(x=>x[2]===exit).map(x=>'<div class="archive-row"><span>'+x[0]+'</span><span class="presence-tag">'+x[1]+'</span></div>').join('');
 document.getElementById('outsideRows').innerHTML=archiveTitle('Saídas e encerramentos',true)+archiveTitle('Histórico, espera e pontuais',false);

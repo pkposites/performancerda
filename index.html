@@ -434,6 +434,35 @@
 
 
 .performance-filter{margin-top:9px;color:#53647d;font-size:12px}.performance-filter summary{cursor:pointer;width:max-content;font-weight:600}.row[data-bucket="neutral"]{border-left-color:transparent;background:transparent}.row[data-bucket="neutral"]:hover,.row[data-bucket="neutral"].selected{background:#e9eef7}.rda-open-label{color:#65748a;font-size:12px;font-weight:600;white-space:nowrap}@media(max-width:540px){.rda-open-label{display:none}}
+
+/* Carteira fluida e pesquisa recolhível */
+.app{width:100%;max-width:none;margin:0 auto;padding:clamp(14px,1.5vw,28px) clamp(12px,2vw,42px) 48px;}
+.portfolio-headline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.portfolio-heading{min-width:0;}
+.portfolio-controls{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;margin-left:auto;}
+.client-search{display:flex;align-items:center;gap:6px;min-width:0;}
+.search-toggle{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #d5e0ec;border-radius:8px;background:#f0f4f9;color:#2e4d70;cursor:pointer;}
+.search-toggle svg{width:20px;height:20px;}
+.search-toggle:hover,.search-toggle[aria-expanded="true"]{background:#e4edf7;border-color:#93a9c0;}
+.search-toggle:focus-visible,#searchInput:focus-visible,#sortSelect:focus-visible{outline:2px solid #2d638e;outline-offset:2px;}
+#searchInput,#sortSelect{height:38px;min-width:0;border:1px solid #d5e0ec;border-radius:8px;padding:8px 10px;background:#f0f4f9;color:#233b59;font:inherit;font-size:13px;}
+#searchInput{width:clamp(190px,24vw,380px);max-width:100%;}
+#searchInput[hidden]{display:none!important;}
+#sortSelect{max-width:100%;}
+.rda-metrics-list{grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));}
+.rda-chart-block .chart-viewport svg{max-height:clamp(220px,18vw,340px);}
+@media(max-width:720px){
+ .app{padding:12px 10px 36px;}
+ .portfolio-headline{gap:9px;}
+ .portfolio-controls{margin-left:0;flex:1 1 100%;flex-wrap:wrap;justify-content:space-between;}
+ .client-search{max-width:100%;}
+ .client-search:has(#searchInput:not([hidden])){flex:1 1 100%;}
+ #searchInput{flex:1;width:auto;}
+ #sortSelect{flex:1 1 160px;}
+ .rda-metrics-list{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:420px){.rda-metrics-list{grid-template-columns:1fr}.brand-text h1{font-size:16px}}
+
 </style>
 </head>
 <body>
@@ -458,17 +487,21 @@
     <div class="clients-grid">
       <div class="list-card">
         <div class="list-head">
-          <h3>Carteira de clientes</h3>
-          <span>Clique em um cliente para abrir ou recolher os detalhes.</span>
-          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-            <input type="text" id="searchInput" placeholder="Buscar cliente..." style="flex:1;min-width:120px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:'Inter',sans-serif;font-size:13px;background:var(--bg-soft);color:var(--text);">
-            <select id="sortSelect" style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:'Inter',sans-serif;font-size:12.5px;background:var(--bg-soft);color:var(--text);">
-              <option value="portfolio" selected>Visão geral da carteira</option>
-              <option value="name">Ordem alfabética</option>
-              <option value="meta">Maior volume comparável</option>
-              <option value="healthDesc">Maior crescimento primeiro</option>
-              <option value="healthAsc">Maior queda primeiro</option>
-            </select>
+          <div class="portfolio-headline">
+            <div class="portfolio-heading"><h3>Carteira de clientes</h3><span>Clique em um cliente para abrir ou recolher os detalhes.</span></div>
+            <div class="portfolio-controls">
+              <div class="client-search" id="clientSearch">
+                <button type="button" class="search-toggle" id="searchToggle" aria-label="Buscar cliente" aria-controls="searchInput" aria-expanded="false" title="Buscar cliente"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg></button>
+                <input type="search" id="searchInput" aria-label="Buscar cliente" placeholder="Digite o nome do cliente..." autocomplete="off" hidden>
+              </div>
+              <select id="sortSelect" aria-label="Ordenação da carteira">
+                <option value="portfolio" selected>Visão geral da carteira</option>
+                <option value="name">Ordem alfabética</option>
+                <option value="meta">Maior volume comparável</option>
+                <option value="healthDesc">Maior crescimento primeiro</option>
+                <option value="healthAsc">Maior queda primeiro</option>
+              </select>
+            </div>
           </div>
           <details class="performance-filter"><summary>Filtros de desempenho</summary><label style="display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12.5px;color:var(--text-soft);cursor:pointer;"><input type="checkbox" id="quedaTrafegoToggle" style="width:15px;height:15px;cursor:pointer;"> Mostrar apenas quedas no indicador principal (dez × nov, 1 a 21)</label></details>
         </div>
@@ -1302,6 +1335,15 @@ document.getElementById('rows').addEventListener('click', event=>{
   document.getElementById('client-row-'+id)?.focus({preventScroll:true});
 });
 document.getElementById('searchInput').addEventListener('input', e=>{ searchTerm = e.target.value; renderRows(); });
+const searchToggle=document.getElementById('searchToggle'), searchField=document.getElementById('searchInput');
+function setSearchOpen(open){
+ searchToggle.setAttribute('aria-expanded',String(open));searchToggle.setAttribute('aria-label',open?'Fechar busca':'Buscar cliente');searchToggle.title=open?'Fechar busca':'Buscar cliente';
+ searchField.hidden=!open;
+ if(open){searchField.focus();}
+ else {if(searchField.value){searchField.value='';searchTerm='';renderRows();}searchToggle.focus();}
+}
+searchToggle.addEventListener('click',()=>setSearchOpen(searchToggle.getAttribute('aria-expanded')!=='true'));
+searchField.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();setSearchOpen(false);}});
 document.getElementById('sortSelect').addEventListener('change', e=>{ sortMode = e.target.value; renderRows(); });
 document.getElementById('quedaTrafegoToggle').addEventListener('change', e=>{ onlyTrafficDrop = e.target.checked; renderRows(); });
 

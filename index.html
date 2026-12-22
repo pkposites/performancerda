@@ -690,6 +690,21 @@ body{background:radial-gradient(ellipse at 10% 0%,#182944 0,transparent 42%),#0c
 .closing-two .closing-opportunities li::before{background:#7ac5b5}
 .closing-two strong{color:#edf5ff}
 @media(max-width:790px){.closing-points.closing-two{grid-template-columns:1fr}}
+
+.closing-deck{background:#101a2a;border-left:3px solid #7692b3}
+.closing-deck .closing-header{margin-bottom:12px}
+.closing-deck .closing-header h2{font-size:clamp(24px,2.5vw,35px)}
+.closing-deck .closing-stage{padding-top:clamp(18px,2.4vw,32px);min-height:420px}
+.closing-deck .closing-slide[hidden]{display:none!important}
+.closing-slide-lead{font:500 clamp(18px,1.7vw,25px)/1.45 Inter,sans-serif;letter-spacing:-.012em;max-width:1080px;color:#c5d6e9;margin:0 0 20px}
+.closing-topics{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0}
+.closing-topics li{display:grid;grid-template-columns:minmax(185px,.32fr) minmax(0,1fr);gap:clamp(13px,2vw,35px);border-top:1px solid #304258;padding:clamp(12px,1.2vw,18px) 0;color:#deebf8;font-size:clamp(16px,1.28vw,19px);line-height:1.47}
+.closing-topics li>strong{font-family:Manrope,Inter,sans-serif;font-size:clamp(18px,1.55vw,23px);color:#e9c48a;font-weight:800;letter-spacing:-.02em}
+.closing-topics.opportunities li>strong{color:#90d5c4}
+.closing-example{display:block;font-size:clamp(13px,1.08vw,16px);line-height:1.48;color:#9bb3cc;margin-top:6px}
+.closing-deck .closing-final{margin:14px 0 0;font-size:clamp(15px,1.2vw,19px)}
+@media(max-width:700px){.closing-topics li{grid-template-columns:1fr;gap:6px;padding:14px 0}.closing-deck .closing-stage{min-height:280px}.closing-deck .deck-controls{flex-basis:auto}}
+
 </style>
 </head>
 <body>
@@ -735,36 +750,49 @@ body{background:radial-gradient(ellipse at 10% 0%,#182944 0,transparent 42%),#0c
         <div class="rows" id="rows"></div><span class="order-live" id="orderLive" role="status" aria-live="polite"></span>
       </div>
     </div>
-    <section class="portfolio-closing" id="portfolio-closing" tabindex="-1" aria-labelledby="closing-title">
+    <section class="portfolio-closing deck-shell closing-deck" id="portfolio-closing" tabindex="-1" aria-labelledby="closing-title" style="--client-accent:#90bdf7">
       <header class="closing-header">
-        <div><p class="closing-eyebrow">Fechamento de 2026 · Visão estratégica</p><h2 id="closing-title">Saúde da carteira: atenção com potencial de crescimento</h2></div>
+        <div><p class="closing-eyebrow">Fechamento de 2026 · Visão estratégica</p><h2 id="closing-title">Saúde e futuro da carteira</h2></div>
         <span class="closing-status"><span aria-hidden="true"></span>Atenção estratégica</span>
       </header>
-      <p class="closing-lead">Temos uma base consistente de entrega. O próximo avanço é transformar captação em <strong>retorno percebido, relacionamento e vendas mensuráveis.</strong></p>
-      <div class="closing-points closing-two">
-        <article class="closing-gaps">
-          <span class="closing-index">01 · Diagnóstico</span><h3>Gargalos gerais percebidos</h3>
-          <ul>
-            <li><strong>Relacionamento e comunicação:</strong> Com a equipe reduzida, perdemos efetividade na comunicação e no acompanhamento. Podemos reorganizar essa rotina em 2027.</li>
-            <li><strong>Mensuração comercial:</strong> Ainda temos dificuldade de enxergar fechamentos, faturamento e retorno real da captação em parte da carteira. Essa informação faz toda a diferença para a estratégia. Compromisso da gestão de tráfego: aprimorar a mensuração com as ferramentas disponíveis.</li>
-            <li><strong>Atendimento e CRM:</strong> Falta acompanhar os contatos de ponta a ponta. O CRM registraria origem, responsável, etapa, retorno programado, fechamento e valor da venda. Assim, identificamos oportunidades esquecidas e conectamos a captação ao resultado comercial.</li>
-            <li><strong>Adequação da estratégia:</strong> Nem todo modelo de negócio precisa de geração de demanda contínua. Documentar a estratégia desde o início: objetivo de marketing, indicadores, entregas, responsabilidades e o que o cliente pode ou não esperar do trabalho.</li>
-            <li><strong>Governança e marca:</strong> riscos de acesso aos ativos e necessidade de consolidar o marketing da própria PraCima.</li>
+      <nav class="deck-tabs closing-tabs" aria-label="Slides de fechamento">
+        <button class="deck-tab" type="button" data-closing-step="0" aria-current="step">Diagnóstico de gargalos</button>
+        <button class="deck-tab" type="button" data-closing-step="1">Diagnóstico de oportunidades</button>
+        <div class="deck-controls">
+          <button class="deck-arrow" id="close-prev" type="button" aria-label="Slide anterior" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <span id="closing-counter" class="deck-counter">1 / 2</span>
+          <button class="deck-arrow" id="close-next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </nav>
+      <div class="deck-progress" aria-hidden="true"><i id="closing-progress-0" class="current"></i><i id="closing-progress-1"></i></div>
+      <div class="deck-stage closing-stage" id="closing-stage" data-direction="forward" aria-live="polite">
+        <article class="deck-slide closing-slide" id="closing-slide-0">
+          <p class="deck-eyebrow">01 · Diagnóstico dos gargalos</p>
+          <h3 class="deck-title">Onde precisamos evoluir</h3>
+          <p class="closing-slide-lead">A carteira gera valor, mas parte desse resultado ainda não é percebida ou mensurada de forma consistente.</p>
+          <ul class="closing-topics">
+            <li><strong>Relacionamento e comunicação</strong><div>Com a equipe reduzida, perdemos efetividade no acompanhamento. Precisamos organizar a rotina e manter proximidade com o cliente em 2027.<span class="closing-example">Exemplos: comunicação sensível em Auditório, Vamos e RR ON; transição da Thaissa na Sal da Terra.</span></div></li>
+            <li><strong>Mensuração comercial</strong><div>Entender fechamentos, faturamento e retorno real da captação é essencial. <b>Compromisso da gestão de tráfego:</b> melhorar essa mensuração com as ferramentas que temos hoje.<span class="closing-example">A planilha bem preenchida pela OdontoCompany mostra como o retorno do cliente pode orientar a estratégia. Em Vamos e Auditório, ainda precisamos de clareza sobre fechamentos.</span></div></li>
+            <li><strong>Atendimento e CRM</strong><div>Acompanhar os contatos de ponta a ponta: origem, responsável, etapa, retorno programado, fechamento e valor da venda.<span class="closing-example">Mário Gás: simplificar o atendimento e identificar oportunidades de recorrência. Djan Imóveis: preservar a base de interessados para futuras propostas.</span></div></li>
+            <li><strong>Adequação da estratégia</strong><div>Nem todo cliente precisa de geração de demanda contínua. Documentar objetivos, indicadores, entregas, responsabilidades e expectativas desde o início.<span class="closing-example">Plasart: entender o modelo do negócio antes de definir o formato de marketing e esclarecer o que o cliente pode esperar.</span></div></li>
+            <li><strong>Governança de ativos</strong><div>Antecipar riscos de bloqueios, titularidade e perda de acessos, com uma estrutura clara de permissões e contingência.<span class="closing-example">WePink: a perda de acesso ao perfil proprietário dos ativos evidencia essa necessidade.</span></div></li>
           </ul>
         </article>
-        <article class="closing-opportunities">
-          <span class="closing-index">02 · Direção para 2027</span><h3>Oportunidades e melhorias</h3>
-          <ul>
-            <li><strong>Reforçar a marca PraCima:</strong> organizar estratégia, calendário, comunicação e presença digital da própria empresa.</li>
-            <li><strong>Divulgar cases e serviços:</strong> transformar resultados em provas de valor e apresentar com força todas as soluções da PraCima, incluindo atuação estratégica e In Company.</li>
-            <li><strong>Fortalecer o perfil da Djan:</strong> desenvolver sua presença como influenciadora, conectando autoridade pessoal, conteúdo e marca PraCima.</li>
-            <li><strong>Novo produto comercial:</strong> diagnóstico do atendimento, treinamento da equipe e CRM para registrar contatos, acompanhar retornos, fechamentos, faturamento e oportunidades de recorrência.</li>
-            <li><strong>Proteger e expandir a carteira:</strong> reorganizar a rotina de comunicação e acompanhamento com a equipe, fortalecer a governança de acessos, documentar a estratégia e as expectativas de cada cliente, e replicar cases e produtos próprios.</li>
+        <article class="deck-slide closing-slide" id="closing-slide-1" hidden>
+          <p class="deck-eyebrow">02 · Diagnóstico das oportunidades</p>
+          <h3 class="deck-title">Onde podemos crescer em 2027</h3>
+          <p class="closing-slide-lead">Transformar a experiência de 2026 em uma operação mais forte, com marca reconhecida, novos produtos e resultados comerciais mensuráveis.</p>
+          <ul class="closing-topics opportunities">
+            <li><strong>Marketing e reforço de marca</strong><div>Organizar o marketing geral da PraCima: posicionamento, estratégia, calendário, comunicação e presença digital. Dar à própria marca a mesma atenção estratégica que oferecemos aos clientes.</div></li>
+            <li><strong>Divulgação de cases e serviços</strong><div>Comunicar com força as soluções da PraCima e demonstrar valor por meio de cases bem documentados.<span class="closing-example">Rede BR e Sal da Terra têm jornadas consolidadas; Horto apresenta uma recuperação e Djan Imóveis evidencia potencial de produtos próprios.</span></div></li>
+            <li><strong>Djan como influenciadora</strong><div>Fortalecer o perfil pessoal da Djan como canal de autoridade, conteúdo e proximidade com o mercado.<span class="closing-example">Mostrar bastidores, visão estratégica, experiências com empresas e conteúdos que conectem sua influência aos serviços da PraCima.</span></div></li>
+            <li><strong>Novo produto comercial</strong><div>Estruturação de atendimento, treinamento de equipes, CRM e mensuração: uma solução integrada para tornar a captação mais efetiva.<span class="closing-example">Oferecer apoio a clientes como Mário Gás e Horto, com foco em conversão, vendas e recorrência.</span></div></li>
+            <li><strong>Retenção e expansão da carteira</strong><div>Reorganizar a comunicação, documentar as expectativas de cada cliente, proteger acessos e construir propostas ajustadas ao negócio.<span class="closing-example">Nos anteciparmos à transição na Sal da Terra, reforçar a comunicação das contas sensíveis e usar o aprendizado de WePink para prevenir novos problemas.</span></div></li>
           </ul>
+          <p class="closing-final"><b>Prioridade de 2027:</b> fortalecer nossa marca, proteger os relacionamentos e demonstrar impacto comercial.</p>
         </article>
       </div>
-      <p class="closing-final"><b>Prioridade:</b> fortalecer a marca própria, a comunicação com os clientes e a estrutura comercial para crescer com resultados mensuráveis em 2027.</p>
-      <p class="closing-footnote">Leitura qualitativa baseada na revisão da carteira e no retorno relatado pelo gestor; não é uma pontuação automática de saúde.</p>
+      <p class="closing-footnote">Leitura qualitativa da carteira, não uma pontuação automática de saúde.</p>
     </section>
   </section>
 
@@ -1622,7 +1650,24 @@ const archiveTitle=(label,exit)=>'<h4 class="archive-heading">'+label+'</h4>'+OU
 document.getElementById('outsideRows').innerHTML=archiveTitle('Saídas e encerramentos',true)+archiveTitle('Histórico, espera e pontuais',false);
 document.getElementById('tab-current').addEventListener('click',()=>showArchive(false));
 document.getElementById('tab-outside').addEventListener('click',()=>showArchive(true));
-document.getElementById('closingShortcut').addEventListener('click',()=>{showArchive(false);const end=document.getElementById('portfolio-closing');end?.scrollIntoView({behavior:'smooth',block:'start'});end?.focus({preventScroll:true});});
+
+let closingStep=0;
+function showClosingSlide(step,focus=false){
+ if(step<0||step>1)return;
+ const prev=closingStep;closingStep=step;
+ document.getElementById('closing-stage').dataset.direction=step<prev?'back':'forward';
+ [0,1].forEach(i=>{document.getElementById('closing-slide-'+i).hidden=i!==step;const btn=document.querySelector('[data-closing-step="'+i+'"]');if(i===step)btn?.setAttribute('aria-current','step');else btn?.removeAttribute('aria-current');const progress=document.getElementById('closing-progress-'+i);if(progress)progress.className=i===step?'current':i<step?'done':'';});
+ document.getElementById('close-prev').disabled=step===0;document.getElementById('close-next').disabled=step===1;document.getElementById('closing-counter').textContent=(step+1)+' / 2';
+ if(focus)document.querySelector('[data-closing-step="'+step+'"]')?.focus({preventScroll:true});
+}
+document.querySelectorAll('[data-closing-step]').forEach(btn=>btn.addEventListener('click',()=>showClosingSlide(Number(btn.dataset.closingStep),true)));
+document.getElementById('close-prev').addEventListener('click',()=>showClosingSlide(closingStep-1,true));
+document.getElementById('close-next').addEventListener('click',()=>showClosingSlide(closingStep+1,true));
+document.getElementById('portfolio-closing').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showClosingSlide(closingStep+(e.key==='ArrowRight'?1:-1),true);}});
+let closingTouch=null;
+document.getElementById('closing-stage').addEventListener('touchstart',e=>{closingTouch={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY};},{passive:true});
+document.getElementById('closing-stage').addEventListener('touchend',e=>{if(!closingTouch)return;const t=e.changedTouches[0],dx=t.clientX-closingTouch.x,dy=t.clientY-closingTouch.y;closingTouch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4)showClosingSlide(closingStep+(dx<0?1:-1));},{passive:true});
+document.getElementById('closingShortcut').addEventListener('click',()=>{showArchive(false);showClosingSlide(0);const end=document.getElementById('portfolio-closing');end?.scrollIntoView({behavior:'smooth',block:'start'});end?.focus({preventScroll:true});});
 
 /* Current meeting: no historical performance scores or guessed data in current UI. */
 const rdaMonths=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez*'];

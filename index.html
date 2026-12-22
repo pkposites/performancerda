@@ -463,6 +463,64 @@
 }
 @media(max-width:420px){.rda-metrics-list{grid-template-columns:1fr}.brand-text h1{font-size:16px}}
 
+
+/* Apresentação: um assunto por slide, sem mural de cards */
+.client-detail{background:#fff;padding:clamp(14px,2.2vw,32px);border-left:3px solid #7692b3}
+.deck-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.deck-header h2{margin:2px 0 0;font-size:clamp(22px,2.3vw,34px);letter-spacing:-.04em}
+.deck-header .work-kicker{margin:0}
+.deck-tabs{display:flex;gap:5px;flex-wrap:wrap;align-items:center;padding-bottom:10px;border-bottom:1px solid #dbe4ef}
+.deck-tab{font:inherit;font-size:13px;color:#66788d;background:transparent;border:0;border-radius:5px;padding:8px 11px;cursor:pointer}
+.deck-tab[aria-current="step"]{color:#193a5d;background:#e9f0f9;font-weight:750}
+.deck-tab:focus-visible,.deck-arrow:focus-visible,.deck-metric:focus-visible{outline:2px solid #2e608c;outline-offset:3px}
+.deck-controls{display:flex;align-items:center;gap:7px;margin-left:auto}
+.deck-counter{font-size:12px;font-weight:650;color:#62768b;white-space:nowrap}
+.deck-arrow{display:grid;place-items:center;width:35px;height:35px;border:1px solid #d4dfea;background:#f7f9fd;color:#25496f;border-radius:8px;cursor:pointer}
+.deck-arrow svg{width:18px;height:18px}
+.deck-arrow:disabled{opacity:.35;cursor:default}
+.deck-arrow:not(:disabled):hover{background:#e5edf7}
+.deck-stage{min-height:clamp(280px,33vw,480px);padding:clamp(16px,2.35vw,35px) clamp(0px,1vw,18px) 8px;overflow:hidden;touch-action:pan-y}
+.deck-slide{animation:deckForward .25s ease both}
+.deck-stage[data-direction="back"] .deck-slide{animation:deckBack .25s ease both}
+@keyframes deckForward{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes deckBack{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.deck-slide{animation:none!important}}
+.deck-eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#58708b;margin:0 0 9px}
+.deck-title{font-family:Manrope,Inter,sans-serif;font-size:clamp(22px,2.5vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.12;margin:0 0 14px;color:#192d45}
+.deck-hero{display:flex;align-items:center;gap:clamp(20px,4.5vw,70px);flex-wrap:wrap;margin-top:12px}
+.deck-big{font-family:Manrope,Inter,sans-serif;font-size:clamp(46px,7.5vw,112px);font-weight:800;letter-spacing:-.07em;line-height:1.03;color:#223c5d;font-variant-numeric:tabular-nums}
+.deck-big.up{color:#17614c}.deck-big.down{color:#96394d}
+.deck-result-description{font-weight:650;color:#36516e;font-size:clamp(15px,1.4vw,20px);margin-top:8px}
+.deck-flow{display:flex;align-items:center;gap:clamp(15px,2.6vw,42px);flex-wrap:wrap;border-left:1px solid #dce5ef;padding-left:clamp(16px,3vw,48px)}
+.deck-flow strong{font-family:Manrope,Inter,sans-serif;display:block;color:#1a3552;font-size:clamp(26px,4vw,49px);letter-spacing:-.04em;font-weight:800;font-variant-numeric:tabular-nums}
+.deck-flow span{display:block;color:#64788e;font-size:13px}
+.deck-flow-arrow{color:#8195ac;font-size:24px;align-self:center}
+.deck-foot{font-size:13px;line-height:1.6;color:#677a8e;margin-top:20px;max-width:1000px}
+.deck-statement{font-size:clamp(18px,2.05vw,30px);line-height:1.47;font-weight:500;letter-spacing:-.018em;max-width:1050px;color:#29415c;margin:18px 0 0}
+.deck-statement strong{font-weight:800;color:#173957}
+.deck-subtle{font-size:14px;line-height:1.55;margin:18px 0 0;color:#61748b;max-width:900px}
+.deck-metric-row{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+.deck-metric-label{font-size:12px;color:#58708b;display:flex;flex-direction:column;gap:5px;min-width:0}
+.deck-metric{font:inherit;font-size:14px;max-width:min(510px,100%);padding:8px 11px;background:#f5f8fc;color:#244362;border:1px solid #d7e1ee;border-radius:7px}
+.deck-inline-stats{display:flex;flex-wrap:wrap;gap:clamp(18px,3.5vw,64px);padding:14px 0;border-bottom:1px solid #e0e8f1;margin-bottom:14px}
+.deck-inline-stats span{font-size:12px;color:#61758a;display:block}
+.deck-inline-stats b{font-family:Manrope,Inter,sans-serif;font-size:clamp(22px,2.4vw,32px);font-weight:800;color:#23405f;display:block;margin-top:3px;letter-spacing:-.04em}
+.deck-graphs{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(16px,2vw,30px);align-items:start}
+.deck-graphs.one{grid-template-columns:1fr}
+.deck-graph{min-width:0}
+.deck-graph h4{font-size:14px;color:#2e4c68;margin:0 0 6px}
+.deck-graph .chart-viewport svg{max-height:260px}
+.deck-details{font-size:12px;color:#61758a;margin:12px 0 0}
+.deck-details summary{cursor:pointer;color:#365e85;font-weight:650}
+.deck-challenges{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);margin-top:22px}
+.deck-challenges section{padding-left:18px;border-left:4px solid #a64b5e}
+.deck-challenges section:last-child{border-color:#338078}
+.deck-challenges h3{font-size:clamp(19px,2.2vw,28px);color:#263d57;margin:0 0 10px}
+.deck-challenges p{font-size:clamp(16px,1.6vw,22px);line-height:1.55;color:#364e66;margin:0}
+.deck-next{font-size:14px;line-height:1.5;color:#5b7087;margin-top:28px;border-top:1px solid #dce5ef;padding-top:13px}
+@media(max-width:800px){.deck-graphs,.deck-challenges{grid-template-columns:1fr}.deck-controls{margin-left:0}.deck-stage{min-height:280px}.deck-flow{padding-left:0;border-left:0}.deck-tabs{gap:2px}.deck-tab{padding:8px 7px;font-size:12px}}
+@media(max-width:480px){.deck-header{gap:6px}.deck-tabs{justify-content:space-between}.deck-controls{flex:1 1 100%;justify-content:flex-end}.deck-metric-label{width:100%}.deck-metric{width:100%}.deck-challenges{gap:20px}}
+
 </style>
 </head>
 <body>
@@ -1331,6 +1389,7 @@ document.getElementById('rows').addEventListener('click', event=>{
   const client = CLIENTS[id];
   if (!client) return;
   selectedName = selectedName===client.name ? null : client.name;
+  deckState.name=null;
   renderRows();
   document.getElementById('client-row-'+id)?.focus({preventScroll:true});
 });
@@ -1426,19 +1485,62 @@ renderRows=function(){
  return header+'<button type="button" class="row '+(opened?'selected':'')+'" data-client="'+id+'" data-bucket="'+(neutral?'neutral':group)+'" id="client-row-'+id+'" aria-expanded="'+opened+'" aria-controls="detail-'+id+'"><span class="row-name"><span class="dot" style="background:'+(neutral?'#6a7991':color)+'"></span><b>'+safeChart(c.name)+'</b></span><span class="row-meta">'+metric+'</span><span class="row-badges">'+(neutral?'<span class="rda-open-label">'+(opened?'Recolher':'Ver detalhes')+'</span>':'<span class="presence-tag direction '+(p!==null&&p<0?'down':p!==null&&p>0?'up':'flat')+'">'+tag+'</span>')+'<span class="row-chevron" aria-hidden="true"></span></span></button><section class="detail client-detail" id="detail-'+id+'" aria-labelledby="client-row-'+id+'" '+(opened?'':'hidden')+'></section>';
  }).join('');renderDetail();
 };
+
+const deckSteps=['Evolução','Destaque','Números','Gargalos e oportunidades'];
+let deckState={name:null,step:0,metric:0,direction:'forward'};
+const deckArrow=(dir)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(dir==='left'?'M15 6l-6 6 6 6':'M9 6l6 6-6 6')+'"/></svg>';
+const deckRateLabel=m=>m.metricKind==='impressions'?'CPM':m.metricKind==='conversions'?'Custo por conversão':m.google?'CPC':'Custo por resultado';
+function deckPeriod(m){return m?.recentLabels?.join(' × ')||'01–21 de novembro × 01–21 de dezembro';}
+function deckFmt(v,m){return m?.derivedCost?rdaCurrency(v):rdaNum(v);}
+function deckTotal(m){if(m.dedup)return m.total;if(m.derivedCost){const pairs=m.v.map((v,i)=>Number.isFinite(v)&&Number.isFinite(m.c[i])?i:-1).filter(i=>i>=0);return pairs.length?pairs.reduce((t,i)=>t+m.v[i]*m.c[i],0)/pairs.reduce((t,i)=>t+m.c[i],0):null}return rdaSum(m.v);}
+function deckEvolution(c,all,notes){
+ const m=all[0], p=rdaTrend(m), valid=m&&Number.isFinite(p), last=m?.m.at(-1), prior=m?.m.at(-2);
+ const title=valid?(p>0?'Em crescimento':p<0?'Em queda':'Estável'):c.status==='Em iniciação'?'Em iniciação':c.status==='Pontual'?'Atendimento pontual':c.status==='Operação própria'?'Operação própria':'Ainda sem comparação';
+ const dir=valid?(p<0?'down':p>0?'up':''):'';
+ const value=valid?rdaDelta(prior,last):m?(Number.isFinite(last)?deckFmt(last,m):deckFmt(deckTotal(m),m)):'—';
+ const caption=m?(valid?safeChart(m.label):safeChart(m.label)+' · '+(Number.isFinite(last)?'recorte disponível':'histórico confirmado')):'Dados ainda não confirmados';
+ const periods=m?.recentLabels||['Nov 1–21','Dez 1–21'];
+ const flow=valid?'<div class="deck-flow"><div><strong>'+deckFmt(prior,m)+'</strong><span>'+safeChart(periods[0])+'</span></div><div class="deck-flow-arrow">→</div><div><strong>'+deckFmt(last,m)+'</strong><span>'+safeChart(periods[1])+'</span></div></div>':'';
+ return '<div class="deck-slide"><p class="deck-eyebrow">01 · Evolução do indicador principal</p><h3 class="deck-title">'+title+'</h3><div class="deck-hero"><div><div class="deck-big '+dir+'">'+safeChart(value)+'</div><div class="deck-result-description">'+caption+'</div></div>'+flow+'</div><p class="deck-foot">'+(valid?'Comparação em períodos equivalentes: '+safeChart(deckPeriod(m))+'.':'Sem comparação percentual prematura. '+(c.status==='Pontual'?'Ativações em ocasiões específicas.':'A base anterior não é comparável ou não está confirmada.'))+'<br>'+safeChart(notes[4])+'</p></div>';
+}
+function deckHighlight(c,notes){
+ const isRede=c.name==='Rede BR';
+ const copy=isRede?'A aproximação do Simon fortaleceu a relação e criou uma parceria mais próxima. Metas claras, participação do cliente e respeito à expertise do marketing acompanharam melhorias expressivas nos resultados.':notes[2];
+ return '<div class="deck-slide"><p class="deck-eyebrow">02 · Destaque da jornada</p><h3 class="deck-title">'+(isRede?'Cliente destaque de 2026':'O que merece destaque')+'</h3><p class="deck-statement">'+safeChart(copy)+'</p>'+(isRede?'<p class="deck-subtle">Proximidade, troca de informações e objetivos compartilhados.</p>':'<p class="deck-subtle">Relacionamento, presença e retorno comercial: aprofundar na reunião quando não estiverem documentados.</p>')+'</div>';
+}
+function deckNumbers(c,all,notes){
+ if(!all.length)return '<div class="deck-slide"><p class="deck-eyebrow">03 · Números importantes</p><h3 class="deck-title">Dados em verificação</h3><p class="deck-statement">Nenhuma métrica será exibida como zero sem confirmação.</p></div>';
+ const m=all[deckState.metric]||all[0],recent=m.recentLabels||rdaRecent, annual=m.annualLabels||rdaMonths, tail=m.m.length-1;
+ const latest=m.m[tail], hasLatest=Number.isFinite(latest), recentOk=!m.punctual&&m.m.filter(Number.isFinite).length>=2, annualOk=m.v.filter(Number.isFinite).length>=2, sp=m.dedup?m.totalSpend:m.derivedCost?null:rdaSum(m.c), currSpend=hasLatest?m.mc[tail]:null;
+ const metricOpts=all.map((x,i)=>'<option value="'+i+'" '+(i===deckState.metric?'selected':'')+'>'+safeChart(x.label)+'</option>').join('');
+ const stats='<div class="deck-inline-stats"><div><span>'+(hasLatest?(m.recentBadge||'Dezembro · 1–21'):'Histórico observado')+'</span><b>'+deckFmt(hasLatest?latest:deckTotal(m),m)+'</b></div><div><span>'+(m.dedup?'Alcance único acumulado':m.derivedCost?'Conversas no histórico':'Investimento no '+(hasLatest?'recorte':'histórico'))+'</span><b>'+(m.dedup?rdaNum(m.total):m.derivedCost?rdaNum(rdaSum(m.c)):rdaCurrency(hasLatest?currSpend:sp))+'</b></div><div><span>'+(m.dedup||m.derivedCost?'Período':deckRateLabel(m))+'</span><b>'+(m.dedup||m.derivedCost?'2026':rdaCurrency(hasLatest?rdaRate(latest,currSpend,m):rdaAverage(m.v,m.c,m)))+'</b></div></div>';
+ const charts=(recentOk||annualOk)?'<div class="deck-graphs '+(recentOk&&annualOk?'':'one')+'">'+(recentOk?'<section class="deck-graph"><h4>'+(m.recentLabels?'Janelas equivalentes · 8 dias':'Últimos 3 meses · dias 1–21')+'</h4>'+rdaChart(m.m,recent,false,m)+'</section>':'')+(annualOk?'<section class="deck-graph"><h4>Histórico de 2026'+(m.period?' · gestão confirmada':' · até 21 de dezembro')+'</h4>'+rdaChart(m.v,annual,true,m)+'</section>':'')+'</div>':'<p class="deck-subtle">Amostra inicial: ainda não há meses suficientes para traçar uma evolução.</p>';
+ const totals='<p class="deck-foot" style="margin-top:9px">'+(hasLatest?'Acumulado observado: <b>'+deckFmt(deckTotal(m),m)+'</b> · ':'')+(m.note?safeChart(m.note):m.google?'Conversões agregadas do Google Ads não equivalem necessariamente a leads ou vendas.':'Dados atribuídos à mídia, não vendas confirmadas.')+'</p>';
+ const detail='<details class="deck-details"><summary>Ver dados por período</summary>'+rdaTable(annual,m.v,m.c,m,m.conversions)+(recentOk?rdaTable(recent,m.m,m.mc,m,m.convMtd):'')+'</details>';
+ const googleMissing=['Mário Gás','Djan Imóveis'].includes(c.name)?'<p class="deck-subtle">Google Ads: conta não localizada nos acessos consultados.</p>':'';
+ return '<div class="deck-slide"><p class="deck-eyebrow">03 · Números importantes</p><div class="deck-metric-row"><h3 class="deck-title" style="margin-bottom:0">Resultados em perspectiva</h3><label class="deck-metric-label">Indicador<select class="deck-metric" id="deck-metric-select">'+metricOpts+'</select></label></div>'+stats+charts+totals+detail+googleMissing+'</div>';
+}
+function deckChallenges(notes){return '<div class="deck-slide"><p class="deck-eyebrow">04 · Onde podemos evoluir</p><h3 class="deck-title">Gargalos e oportunidades</h3><div class="deck-challenges"><section><h3>Gargalo</h3><p>'+safeChart(notes[0])+'</p></section><section><h3>Oportunidade</h3><p>'+safeChart(notes[1])+'</p></section></div><p class="deck-next"><b>Próximo passo:</b> '+safeChart(notes[3])+'</p></div>';}
+function renderDeck(el,c){
+ const all=RDA2026[c.name]||[],notes=RDA2026_NOTES[c.name]||['Em verificação.','Validar com o cliente.','Sem destaque confirmado.','Alinhar na reunião.','Data a confirmar.'];
+ const status=['Em iniciação','Pontual','Operação própria'].includes(c.status)?c.status:'Dados até 21/12';
+ const idx=deckState.step,content=[()=>deckEvolution(c,all,notes),()=>deckHighlight(c,notes),()=>deckNumbers(c,all,notes),()=>deckChallenges(notes)][idx]();
+ el.innerHTML='<div class="deck-header"><div><p class="work-kicker">Apresentação de performance · 2026</p><h2>'+safeChart(c.name)+'</h2></div><span class="presence-tag work-status">'+safeChart(status)+'</span></div><nav class="deck-tabs" aria-label="Slides do cliente">'+deckSteps.map((label,i)=>'<button type="button" class="deck-tab" data-deck-step="'+i+'" '+(i===idx?'aria-current="step"':'')+'>'+safeChart(label)+'</button>').join('')+'<div class="deck-controls"><button type="button" class="deck-arrow" data-deck-nav="-1" aria-label="Slide anterior" '+(idx===0?'disabled':'')+'>'+deckArrow('left')+'</button><span class="deck-counter">'+(idx+1)+' / '+deckSteps.length+'</span><button type="button" class="deck-arrow" data-deck-nav="1" aria-label="Próximo slide" '+(idx===deckSteps.length-1?'disabled':'')+'>'+deckArrow('right')+'</button></div></nav><div class="deck-stage" data-direction="'+deckState.direction+'" aria-live="polite">'+content+'</div>';
+ const go=(next,focus=false)=>{if(next<0||next>=deckSteps.length||next===deckState.step)return;deckState.direction=next<deckState.step?'back':'forward';deckState.step=next;renderDeck(el,c);if(focus)el.querySelector('[data-deck-step="'+next+'"]')?.focus({preventScroll:true});};
+ el.querySelectorAll('[data-deck-step]').forEach(btn=>btn.addEventListener('click',()=>go(Number(btn.dataset.deckStep),true)));
+ el.querySelectorAll('[data-deck-nav]').forEach(btn=>btn.addEventListener('click',()=>go(idx+Number(btn.dataset.deckNav),true)));
+ el.querySelector('#deck-metric-select')?.addEventListener('change',e=>{deckState.metric=Number(e.target.value);renderDeck(el,c);el.querySelector('#deck-metric-select')?.focus({preventScroll:true});});
+ el.onkeydown=e=>{if(['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(idx+(e.key==='ArrowRight'?1:-1),true);}};
+ const stage=el.querySelector('.deck-stage');let touch=null;
+ stage?.addEventListener('touchstart',e=>{if(e.target.closest('select,button,details,.rda-table-wrap'))return;const t=e.changedTouches[0];touch={x:t.clientX,y:t.clientY};},{passive:true});
+ stage?.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;touch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.4)go(idx+(dx<0?1:-1));},{passive:true});
+}
 renderDetail=function(){
- const c=getSelectedClient();if(!c)return;const idx=CLIENTS.indexOf(c),el=document.getElementById('detail-'+idx);if(!el)return;
- const all=RDA2026[c.name]||[], notes=RDA2026_NOTES[c.name], googleMissing=['Mário Gás','Djan Imóveis'].includes(c.name);
- el.innerHTML='<div class="detail-head work-detail-head"><div><p class="work-kicker">Histórico da conta · 2026</p><h2>'+safeChart(c.name)+'</h2></div><span class="presence-tag work-status">'+(['Em iniciação','Pontual','Operação própria'].includes(c.status)?c.status:all.length?'Histórico confirmado':'Em verificação')+'</span></div>'+
- (c.name==='Rede BR'?'<p class="rda-meta-note" style="font-weight:650;color:#244a70">CLIENTE DESTAQUE DE 2026 · Gestão ao longo de todo o ano</p>': '<p class="rda-meta-note"><b>Período da gestão:</b> '+safeChart(notes[4])+'</p>')+
- '<section class="work-chart"><div class="work-chart-toolbar"><div><h3>Evolução por objetivo</h3><p>Selecione a métrica; não somamos ações de objetivos distintos.</p></div></div>'+
- (all.length?'<div class="rda-metrics-list" style="margin-top:12px">'+all.map((m,i)=>'<button type="button" data-rda-metric="'+i+'" aria-pressed="'+(i===0)+'">'+safeChart(m.label)+'<b>'+(m.punctual?rdaNum(rdaSum(m.v)):m.derivedCost?rdaCurrency(m.m[m.m.length-1]):rdaNum(m.m[m.m.length-1]))+' <span style="font-size:11px;font-weight:500;color:#52657e">'+(m.punctual?'histórico':m.recentBadge||'dez 1–21')+'</span></b><span>'+(m.punctual?'Sem comparação mensal':rdaDelta(m.m[m.m.length-2],m.m[m.m.length-1])+' vs nov')+'</span></button>').join('')+'</div>':'')+'<div id="rda-body-'+idx+'" aria-live="polite">'+rdaDetailChart(all[0])+'</div></section>'+
- (googleMissing?'<p class="rda-meta-note">Google Ads: histórico da conta atual não confirmado. Não apresentar dado de outra conta como desempenho deste cliente.</p>':'')+
- '<div class="meeting-cards"><section class="talk-card bottleneck"><h3>'+ICON.alert+' Gargalo</h3><p>'+safeChart(notes[0])+'</p></section><section class="talk-card opportunity"><h3>'+ICON.bulb+' Oportunidades</h3><p>'+safeChart(notes[1])+'</p></section><section class="talk-card positive"><h3>'+ICON.chart+' Pontos positivos</h3><p>'+safeChart(notes[2])+'</p></section></div>'+
- '<div class="work-next">'+ICON.flag+'<div><b>Próximo passo</b><p>'+safeChart(notes[3])+'</p></div></div>'+
- '<p class="rda-meta-note">Fonte: Meta Ads e Google Ads. Recorte até 21/12/2026. O histórico mostra a veiculação observada da conta; datas e pausas de gestão precisam ser confirmadas.</p>';
- el.querySelectorAll('[data-rda-metric]').forEach(btn=>btn.addEventListener('click',()=>{el.querySelectorAll('[data-rda-metric]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));document.getElementById('rda-body-'+idx).innerHTML=rdaDetailChart(all[Number(btn.dataset.rdaMetric)]);}));
+ const c=getSelectedClient();if(!c)return;const el=document.getElementById('detail-'+CLIENTS.indexOf(c));if(!el)return;
+ if(deckState.name!==c.name){deckState={name:c.name,step:0,metric:0,direction:'forward'};}
+ renderDeck(el,c);
 };
+
 
 statStrip();
 renderRows();

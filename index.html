@@ -654,6 +654,30 @@ body{background:radial-gradient(ellipse at 10% 0%,#182944 0,transparent 42%),#0c
 .deck-summary-kpis b{font:800 clamp(37px,5vw,74px)/1.1 Manrope,Inter,sans-serif;letter-spacing:-.055em;color:#eaf3ff;display:block;white-space:nowrap}
 .deck-summary-kpis span{font-size:clamp(14px,1.3vw,19px);color:#adafc7;display:block;margin-top:6px}
 @media(max-width:540px){.deck-summary-kpis{gap:20px}.deck-summary-kpis b{font-size:38px}.deck-summary-kpis>div{padding-left:12px}}
+
+/* Última página da reunião: uma síntese qualitativa, sem score artificial */
+.portfolio-closing{margin:18px 0 0;padding:clamp(20px,3vw,42px);background:radial-gradient(ellipse at 92% 0%,#21334d 0,transparent 53%),#121c2c;border:1px solid #354b66;border-radius:14px;box-shadow:var(--shadow);scroll-margin-top:15px;outline:0}
+.portfolio-closing:focus-visible{outline:2px solid #86b9ef;outline-offset:2px}
+.closing-header{display:flex;justify-content:space-between;align-items:start;gap:15px;flex-wrap:wrap}
+.closing-eyebrow{margin:0 0 7px;text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:750;color:#91bbed}
+.closing-header h2{margin:0;color:#f0f6ff;font:800 clamp(24px,3vw,40px)/1.16 Manrope,Inter,sans-serif;letter-spacing:-.035em}
+.closing-status{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:20px;border:1px solid #8c734c;background:#3a3328;color:#edd0a0;font-size:12px;font-weight:700;white-space:nowrap}
+.closing-status span{width:7px;height:7px;background:#e6bd80;border-radius:50%}
+.closing-lead{font:500 clamp(18px,2vw,27px)/1.5 Inter,sans-serif;letter-spacing:-.02em;max-width:1100px;color:#d5e2f2;margin:22px 0 30px}
+.closing-lead strong{color:#fff;font-weight:750}
+.closing-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,50px)}
+.closing-points article{border-top:2px solid #73b6a6;padding-top:13px;min-width:0}
+.closing-points article:nth-child(2){border-color:#dbb37a}
+.closing-points article:nth-child(3){border-color:#83afe8}
+.closing-index{font-size:12px;font-weight:750;color:#9cb9d8}
+.closing-points h3{margin:7px 0 10px;font-size:clamp(17px,1.7vw,24px);color:#e8f1fc;letter-spacing:-.025em}
+.closing-points p{font-size:clamp(14px,1.15vw,17px);line-height:1.55;color:#b8c9dd;margin:0}
+.closing-points strong{color:#eaf4ff}
+.closing-final{margin:28px 0 0;padding:14px 0 0;border-top:1px solid #354b66;color:#c4d6e9;font-size:clamp(15px,1.4vw,20px);line-height:1.5}
+.closing-footnote{margin:14px 0 0;font-size:12px;color:#a1b3ca}
+@media(max-width:790px){.closing-points{grid-template-columns:1fr}.closing-header{gap:10px}.closing-lead{margin:17px 0 22px}}
+@media(max-width:520px){.rda-tabs{flex-wrap:wrap;justify-content:flex-start}.rda-tabs .tab-btn{padding:8px;font-size:11px}.closing-nav svg{display:none}}
+
 </style>
 </head>
 <body>
@@ -667,7 +691,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#182944 0,transparent 42%),#0c
         <p>PraCima Company · Carteira em 21/12/2026</p>
       </div>
     </div>
-    <nav class="tabs rda-tabs" aria-label="Visões da carteira"><button class="tab-btn active" type="button" id="tab-current" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h8"/></svg>Carteira atual</button><button class="tab-btn" type="button" id="tab-outside" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="5" rx="1"/><path d="M6 9v11h12V9M10 13h4"/></svg>Saídas e histórico</button></nav>
+    <nav class="tabs rda-tabs" aria-label="Visões da carteira"><button class="tab-btn active" type="button" id="tab-current" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h8"/></svg>Carteira atual</button><button class="tab-btn" type="button" id="tab-outside" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="5" rx="1"/><path d="M6 9v11h12V9M10 13h4"/></svg>Saídas e histórico</button><button class="tab-btn closing-nav" type="button" id="closingShortcut" aria-label="Ir ao fechamento da carteira"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 18V6m0 12h16M8 14l4-4 3 2 5-6"/><path d="M16 6h4v4"/></svg>Fechamento</button></nav>
   </div>
 
   <details id="technical-overview" class="work-overview"><summary>Resumo de cobertura dos dados</summary><div id="statStrip"></div></details>
@@ -699,6 +723,20 @@ body{background:radial-gradient(ellipse at 10% 0%,#182944 0,transparent 42%),#0c
         <div class="rows" id="rows"></div><span class="order-live" id="orderLive" role="status" aria-live="polite"></span>
       </div>
     </div>
+    <section class="portfolio-closing" id="portfolio-closing" tabindex="-1" aria-labelledby="closing-title">
+      <header class="closing-header">
+        <div><p class="closing-eyebrow">Fechamento de 2026 · Visão estratégica</p><h2 id="closing-title">Saúde da carteira: atenção com potencial de crescimento</h2></div>
+        <span class="closing-status"><span aria-hidden="true"></span>Atenção estratégica</span>
+      </header>
+      <p class="closing-lead">Temos uma base consistente de entrega. O próximo avanço é transformar captação em <strong>retorno percebido, relacionamento e vendas mensuráveis.</strong></p>
+      <div class="closing-points">
+        <article><span class="closing-index">01</span><h3>O que sustenta a carteira</h3><p>Rede BR e Sal da Terra são cases de trabalho em múltiplas frentes. Horto retornou, Odonto está próximo e Djan registrou vendas em uma ação pontual. Há evidências de valor e potencial de replicação.</p></article>
+        <article><span class="closing-index">02</span><h3>O que exige atenção</h3><p>Comunicação e saúde da relação em parte da carteira; falta de retorno sobre fechamentos, complexidade do atendimento e riscos de acesso aos ativos. Volume de contatos, sozinho, não mede a saúde do cliente.</p></article>
+        <article><span class="closing-index">03</span><h3>Oportunidade para 2027</h3><p>Estruturar um produto de <strong>atendimento e desenvolvimento comercial</strong>: diagnóstico, treinamento, CRM, acompanhamento e mensuração. Proteger relações, transformar resultados em cases e gerar novas vendas e recorrência.</p></article>
+      </div>
+      <p class="closing-final"><b>Prioridade:</b> fortalecer a comunicação antes que o problema aconteça, personalizar a estratégia por cliente e comprovar o impacto comercial das campanhas.</p>
+      <p class="closing-footnote">Leitura qualitativa baseada na revisão da carteira e no retorno relatado pelo gestor; não é uma pontuação automática de saúde.</p>
+    </section>
   </section>
 
   <section id="view-outside" class="view" aria-labelledby="tab-outside" hidden><div class="list-card archive-list"><div class="list-head"><h3>Saídas e histórico da carteira</h3><span>Contas fora da carteira atual, para consulta na reunião.</span></div><div id="outsideRows"></div></div></section>
@@ -1555,6 +1593,7 @@ const archiveTitle=(label,exit)=>'<h4 class="archive-heading">'+label+'</h4>'+OU
 document.getElementById('outsideRows').innerHTML=archiveTitle('Saídas e encerramentos',true)+archiveTitle('Histórico, espera e pontuais',false);
 document.getElementById('tab-current').addEventListener('click',()=>showArchive(false));
 document.getElementById('tab-outside').addEventListener('click',()=>showArchive(true));
+document.getElementById('closingShortcut').addEventListener('click',()=>{showArchive(false);const end=document.getElementById('portfolio-closing');end?.scrollIntoView({behavior:'smooth',block:'start'});end?.focus({preventScroll:true});});
 
 /* Current meeting: no historical performance scores or guessed data in current UI. */
 const rdaMonths=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez*'];

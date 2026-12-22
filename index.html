@@ -569,6 +569,15 @@ body{background:radial-gradient(ellipse at 10% 0%,#182944 0,transparent 42%),#0c
 .chart-viewport text[style*="#936b30"]{fill:#f0bd77!important}
 .deck-tab:focus-visible,.deck-arrow:focus-visible,.deck-metric:focus-visible,.search-toggle:focus-visible,#searchInput:focus-visible,#sortSelect:focus-visible{outline-color:#8ac1fa}
 
+
+/* Fluxo de evolução: três recortes equivalentes e diferenças intermediárias */
+.deck-flow.three-month-flow{gap:clamp(10px,1.8vw,32px);flex:0 1 auto}
+.deck-flow-month strong{font-size:clamp(26px,3.25vw,49px)}
+.deck-flow-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;gap:5px}
+.deck-flow-arrow span{font-size:22px;color:#91a9c5}
+.deck-flow-arrow small{font-size:12px;white-space:nowrap;font-weight:750;color:#a2b5cb}
+.deck-flow-arrow small.positive{color:#65d5b2}.deck-flow-arrow small.negative{color:#f18e9e}
+@media(max-width:540px){.deck-flow.three-month-flow{gap:7px;flex-wrap:nowrap;max-width:100%;overflow-x:auto;padding-bottom:7px}.deck-flow-month strong{font-size:22px}.deck-flow-month span{font-size:11px;white-space:nowrap}.deck-flow-arrow small{font-size:10px}.deck-flow-arrow span{font-size:16px}}
 </style>
 </head>
 <body>
@@ -1541,15 +1550,18 @@ const deckRateLabel=m=>m.metricKind==='impressions'?'CPM':m.metricKind==='conver
 function deckPeriod(m){return m?.recentLabels?.join(' × ')||'01–21 de novembro × 01–21 de dezembro';}
 function deckFmt(v,m){return m?.derivedCost?rdaCurrency(v):rdaNum(v);}
 function deckTotal(m){if(m.dedup)return m.total;if(m.derivedCost){const pairs=m.v.map((v,i)=>Number.isFinite(v)&&Number.isFinite(m.c[i])?i:-1).filter(i=>i>=0);return pairs.length?pairs.reduce((t,i)=>t+m.v[i]*m.c[i],0)/pairs.reduce((t,i)=>t+m.c[i],0):null}return rdaSum(m.v);}
+
 function deckEvolution(c,all,notes){
- const m=all[0], p=rdaTrend(m), valid=m&&Number.isFinite(p), last=m?.m.at(-1), prior=m?.m.at(-2);
+ const m=all[0], vals=m?.m||[], labels=m?.recentLabels||rdaRecent, last=vals.at(-1);
+ const firstIndex=vals.findIndex(Number.isFinite), tail=vals.length-1, first=vals[firstIndex], p=m&&!m.punctual&&firstIndex>=0&&firstIndex<tail?rdaPct(first,last):null, valid=Number.isFinite(p);
  const title=valid?(p>0?'Em crescimento':p<0?'Em queda':'Estável'):c.status==='Em iniciação'?'Em iniciação':c.status==='Pontual'?'Atendimento pontual':c.status==='Operação própria'?'Operação própria':'Ainda sem comparação';
  const dir=valid?(p<0?'down':p>0?'up':''):'';
- const value=valid?rdaDelta(prior,last):m?(Number.isFinite(last)?deckFmt(last,m):deckFmt(deckTotal(m),m)):'—';
- const caption=m?(valid?safeChart(m.label):safeChart(m.label)+' · '+(Number.isFinite(last)?'recorte disponível':'histórico confirmado')):'Dados ainda não confirmados';
- const periods=m?.recentLabels||['Nov 1–21','Dez 1–21'];
- const flow=valid?'<div class="deck-flow"><div><strong>'+deckFmt(prior,m)+'</strong><span>'+safeChart(periods[0])+'</span></div><div class="deck-flow-arrow">→</div><div><strong>'+deckFmt(last,m)+'</strong><span>'+safeChart(periods[1])+'</span></div></div>':'';
- return '<div class="deck-slide"><p class="deck-eyebrow">01 · Evolução do indicador principal</p><h3 class="deck-title">'+title+'</h3><div class="deck-hero"><div><div class="deck-big '+dir+'">'+safeChart(value)+'</div><div class="deck-result-description">'+caption+'</div></div>'+flow+'</div><p class="deck-foot">'+(valid?'Comparação em períodos equivalentes: '+safeChart(deckPeriod(m))+'.':'Sem comparação percentual prematura. '+(c.status==='Pontual'?'Ativações em ocasiões específicas.':'A base anterior não é comparável ou não está confirmada.'))+'<br>'+safeChart(notes[4])+'</p></div>';
+ const value=valid?rdaDelta(first,last):m?(Number.isFinite(last)?deckFmt(last,m):deckFmt(deckTotal(m),m)):'—';
+ const caption=m?safeChart(m.label)+(valid?' · '+safeChart(labels[firstIndex])+' → '+safeChart(labels[tail]):' · '+(Number.isFinite(last)?'recorte disponível':'histórico confirmado')):'Dados ainda não confirmados';
+ const arrow=(v,i)=>{const delta=rdaPct(vals[i-1],v);return '<div class="deck-flow-arrow"><span>→</span>'+(Number.isFinite(delta)?'<small class="'+(delta<0?'negative':delta>0?'positive':'')+'">'+rdaDelta(vals[i-1],v)+'</small>':'')+'</div>';};
+ const flow=vals.filter(Number.isFinite).length>=2&&!m.punctual?'<div class="deck-flow three-month-flow">'+vals.map((v,i)=>(i?arrow(v,i):'')+'<div class="deck-flow-month"><strong>'+deckFmt(v,m)+'</strong><span>'+safeChart(labels[i])+'</span></div>').join('')+'</div>':'';
+ const comparison=valid?(m.recentLabels?'Comparação de janelas equivalentes: '+safeChart(labels.join(' × '))+'.':'Comparação em períodos equivalentes: dias 1 a 21 de outubro, novembro e dezembro. Variação acumulada calculada entre o primeiro e o último recorte confirmado.'):'Sem comparação percentual prematura. '+(c.status==='Pontual'?'Ativações em ocasiões específicas.':'A base anterior não é comparável ou não está confirmada.');
+ return '<div class="deck-slide"><p class="deck-eyebrow">01 · Evolução do indicador principal</p><h3 class="deck-title">'+title+'</h3><div class="deck-hero"><div><div class="deck-big '+dir+'">'+safeChart(value)+'</div><div class="deck-result-description">'+caption+'</div></div>'+flow+'</div><p class="deck-foot">'+comparison+'<br>'+safeChart(notes[4])+'</p></div>';
 }
 function deckHighlight(c,notes){
  const isRede=c.name==='Rede BR';

@@ -632,6 +632,22 @@ body{background:radial-gradient(ellipse at 10% 0%,#182944 0,transparent 42%),#0c
 @media(max-width:420px){.client-mark{width:24px;height:24px;flex-basis:24px;font-size:9px}.deck-spark{margin-top:10px}.deck-spark svg{width:125px}}
 @media(prefers-reduced-motion:reduce){.deck-shell .deck-slide,.deck-progress i.current::before,.deck-decoration,.deck-spark .spark-line,.deck-shell .chart-viewport svg{animation:none!important}.deck-spark .spark-line{stroke-dashoffset:0}}
 
+
+/* Variação de volume não classifica o cliente como um todo */
+.deck-big{font-size:clamp(42px,5.5vw,84px)}
+.deck-big.down,.deck-flow-arrow small.negative{color:#e8bf86}
+.direction.down{color:#e8bf86;background:#3c3328}
+.bucket-head[data-bucket="queda"]{color:#e9c38e;background:#382e24}
+.deck-context{max-width:1160px;border-top:1px solid #33465e;margin-top:20px;padding-top:12px;position:relative}
+.deck-context h4{font-size:13px;margin:0 0 6px;color:var(--client-accent,#8ab9ef);letter-spacing:.045em}
+.deck-context p{font-size:clamp(14px,1.2vw,19px);line-height:1.5;color:#cbd8e7;margin:0;max-width:1020px}
+.deck-timeline{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.deck-milestone{flex:1 1 160px;position:relative;padding:12px 12px 0 0;border-top:1px solid #405774;min-width:135px}
+.deck-milestone::before{position:absolute;content:"";width:7px;height:7px;top:-4px;left:0;border-radius:50%;background:var(--client-accent,#8ab9ef)}
+.deck-milestone span{display:block;color:var(--client-accent,#8ab9ef);font-size:12px;font-weight:750;margin-bottom:5px}
+.deck-milestone b{display:block;font-size:13px;font-weight:550;color:#c1d0e2;line-height:1.45}
+@media(max-width:540px){.deck-timeline{gap:10px}.deck-milestone{flex:1 1 100%;border-top:0;border-left:1px solid #405774;padding:0 0 7px 12px}.deck-milestone::before{left:-4px;top:3px}}
+
 </style>
 </head>
 <body>
@@ -667,12 +683,12 @@ body{background:radial-gradient(ellipse at 10% 0%,#182944 0,transparent 42%),#0c
                 <option value="portfolio" selected>Visão geral da carteira</option>
                 <option value="name">Ordem alfabética</option>
                 <option value="meta">Maior volume comparável</option>
-                <option value="healthDesc">Maior crescimento primeiro</option>
-                <option value="healthAsc">Maior queda primeiro</option>
+                <option value="healthDesc">Maior aumento do indicador</option>
+                <option value="healthAsc">Maior redução do indicador</option>
               </select>
             </div>
           </div>
-          <details class="performance-filter"><summary>Filtros de desempenho</summary><label style="display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12.5px;color:var(--text-soft);cursor:pointer;"><input type="checkbox" id="quedaTrafegoToggle" style="width:15px;height:15px;cursor:pointer;"> Mostrar apenas quedas no indicador principal (dez × nov, 1 a 21)</label></details>
+          <details class="performance-filter"><summary>Filtros de desempenho</summary><label style="display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12.5px;color:var(--text-soft);cursor:pointer;"><input type="checkbox" id="quedaTrafegoToggle" style="width:15px;height:15px;cursor:pointer;"> Mostrar apenas redução no indicador principal (dez × nov, 1 a 21)</label></details>
         </div>
         <div class="rows" id="rows"></div><span class="order-live" id="orderLive" role="status" aria-live="polite"></span>
       </div>
@@ -1547,7 +1563,7 @@ const rdaDelta=(a,b)=>{const p=rdaPct(a,b);if(p===null)return Number.isFinite(a)
 const rdaTrend=m=>!m||m.punctual?null:rdaPct(m.m[m.m.length-2],m.m[m.m.length-1]);
 const rdaMain=c=>RDA2026[c.name]?.[0]||null;
 const rdaGroup=c=>{let p=rdaTrend(rdaMain(c));return p===null?'semLeitura':p<0?'queda':p>0?'alta':'flat';};
-const rdaGroups={queda:'Em queda (dez × nov)',alta:'Em alta (dez × nov)',flat:'Estável (dez × nov)',semLeitura:'Sem comparação confirmada'};
+const rdaGroups={queda:'Indicador com menor volume (dez × nov)',alta:'Indicador com maior volume (dez × nov)',flat:'Indicador estável (dez × nov)',semLeitura:'Sem comparação confirmada'};
 function rdaChart(vals,labels,annual=false,m=null){
  if(!vals.some(Number.isFinite))return '<p class="chart-empty">Sem dados confirmados nesta janela.</p>';
  const max=Math.max(1,...vals.filter(Number.isFinite));const magnitude=10**Math.floor(Math.log10(max/4));const step=Math.max(1,Math.ceil(max/4/magnitude)*magnitude);const top=4*step,w=annual?760:520,h=220,left=64,right=w-21,pt=annual?4:5.5,y=v=>172-v/top*134,x=i=>left+(right-left)*(i+.5)/labels.length;
@@ -1697,17 +1713,23 @@ function deckPeriod(m){return m?.recentLabels?.join(' × ')||'01–21 de novembr
 function deckFmt(v,m){return m?.derivedCost?rdaCurrency(v):rdaNum(v);}
 function deckTotal(m){if(m.dedup)return m.total;if(m.derivedCost){const pairs=m.v.map((v,i)=>Number.isFinite(v)&&Number.isFinite(m.c[i])?i:-1).filter(i=>i>=0);return pairs.length?pairs.reduce((t,i)=>t+m.v[i]*m.c[i],0)/pairs.reduce((t,i)=>t+m.c[i],0):null}return rdaSum(m.v);}
 
+const RDA_CONTEXT={"Rede BR":{"summary":"O volume Meta é apenas uma parte do desempenho. A Pesquisa Google reagiu aos ajustes de dezembro; a relação com Simon e a troca de metas ajudaram a orientar as decisões. Validar a qualidade das conversas e instalações.","timeline":[["2026","Gestão ao longo do ano"],["16/12","Google Ofertas: maximizar cliques"],["21/12","Termos da marca negativados em Ofertas"]]},"OdontoCompany":{"summary":"O período de gestão é recente. O retorno sobre contatos sem resposta motivou mudanças de público e posicionamento. A suspensão da Página Centro também precisa entrar na leitura. Contatos, agendamentos e comparecimento são etapas distintas.","timeline":[["23/11","Início da gestão"],["21/12","Instagram prioritário; idade 20–48"],["21/12","Página Centro suspensa"]]},"Sal da Terra":{"summary":"Delivery, atacado e Instagram têm funções diferentes. O atacado avançou de 17 para 19 leads em nov–dez (dias 1 a 21), enquanto o delivery ficou em 74 → 73 conversas. A retomada e o calendário de aportes fazem parte da análise.","timeline":[["Nov","Captação de atacado no site registrada"],["Dez","Delivery, atacado e perfil acompanhados separadamente"],["22/12","Veiculação retomada"]]},"RR ON Autopeças":{"summary":"O volume precisa ser analisado por unidade, objetivo e custo. Xerém e 25 de Agosto são as frentes atuais; o retorno do atendimento e as vendas precisam ser avaliados antes de concluir sobre desempenho."},"Horto Grande Rio":{"summary":"A queda de outubro para novembro foi seguida de recuperação em dezembro: 79 → 244 conversas no Meta. A Pesquisa Google voltou a veicular após 21/11 e registrou 18 cotações até 21/12 neste mês.","timeline":[["Nov (após dia 21)","Pesquisa de compra e orçamento começou a entregar"],["Dez","Recuperação do volume Meta e 18 cotações Google"]]},"Mário Gás":{"summary":"Mais conversas não significam necessariamente mais pedidos. A área de entrega e a qualidade dos contatos precisam ser cruzadas com os resultados do atendimento."},"Espaço Vamos":{"summary":"A captação está próxima do volume anterior; reservas e disponibilidade de datas são essenciais para avaliar a eficiência do marketing. Não confundir contatos com eventos fechados."},"Auditório Edite Rocha":{"summary":"As conversas subiram no recorte de três meses, mas as visitas ao perfil tiveram outro comportamento. A análise comercial deve considerar os pedidos de orçamento e as reservas."},"Abuse":{"summary":"O objetivo mudou de conversas para leads atribuídos a uma campanha de grupo WhatsApp. Não comparar a campanha antiga pausada com a captação atual como se fossem o mesmo resultado.","timeline":[["Nov","Campanha de leads do grupo ativa"],["Dez","463 leads atribuídos; campanha de conversas sem entrega"]]},"Plasart":{"summary":"Não houve entrega comparável nos dias 1–21 dos últimos três meses. A falta de mídia não é evidência de piora da estratégia: é preciso considerar o planejamento de retomada.","timeline":[["Nov (após dia 21)","Entrega registrada em ação isolada"],["Dez 1–21","Sem entrega comparável"]]},"Djan Imóveis":{"summary":"A operação imobiliária combina mensagens e leads no site, com ciclos de venda mais longos. Novembro teve 235 conversas e dezembro 178 no recorte equivalente, mas o site registrou 46 leads em dezembro. O limite de gasto interrompeu a entrega; volume isolado não resume o resultado.","timeline":[["Nov","Entrega das campanhas imobiliárias registrada"],["Dez","Captação do Jardim Europa em WhatsApp e site"],["21/12","Limite de gasto identificado; sem entrega"]]},"Marcela Scarpine":{"summary":"O primeiro histórico confirmado é de dezembro. A decisão sobre nova verba depende do retorno da cliente sobre qualidade dos contatos e fechamentos.","timeline":[["Dez","Primeiro ciclo de captação observado"],["20/12","Programação anterior encerrada"]]},"WePink":{"summary":"Caxias e Américas têm entregas diferentes e restrições a verificar. Redução nas visitas ao perfil não deve ser interpretada como desempenho comercial de toda a marca."},"Chagas e Sampaio":{"summary":"A gestão começou em 17/12. O indicador inicial mede contatos atribuídos à mídia; a aderência do público e o retorno do escritório ainda precisam ser validados.","timeline":[["17/12","Início da gestão"],["21/12","17 conversas atribuídas"]]},"Romanella":{"summary":"Cliente pontual. As campanhas de visitas ao perfil respondem a demandas específicas; meses sem campanha não são queda de desempenho."},"Rio Sul Tradição":{"summary":"Cliente pontual com ativações sazonais. Black Friday e outras ações seguem seu próprio calendário e objetivo, sem comparação mensal contínua.","timeline":[["Nov","Ações de Black Friday"],["Dez","Sem entrega nova no recorte observado"]]},"PraCima Company":{"summary":"Operação própria, com campanhas de marca e educação. As ações de clientes na conta compartilhada não pertencem à performance da agência; avaliar cada iniciativa pelo objetivo."}};
+function deckContext(c){
+ const item=RDA_CONTEXT[c.name];if(!item)return '';
+ const timeline=item.timeline?.length?'<div class="deck-timeline" aria-label="Linha do tempo">'+item.timeline.map(([date,label])=>'<div class="deck-milestone"><span>'+safeChart(date)+'</span><b>'+safeChart(label)+'</b></div>').join('')+'</div>':'';
+ return '<aside class="deck-context"><h4>Leitura do contexto</h4><p>'+safeChart(item.summary)+'</p>'+timeline+'</aside>';
+}
 function deckEvolution(c,all,notes){
  const m=all[0], vals=m?.m||[], labels=m?.recentLabels||rdaRecent, last=vals.at(-1);
  const firstIndex=vals.findIndex(Number.isFinite), tail=vals.length-1, first=vals[firstIndex], p=m&&!m.punctual&&firstIndex>=0&&firstIndex<tail?rdaPct(first,last):null, valid=Number.isFinite(p);
- const title=valid?(p>0?'Em crescimento':p<0?'Em queda':'Estável'):c.status==='Em iniciação'?'Em iniciação':c.status==='Pontual'?'Atendimento pontual':c.status==='Operação própria'?'Operação própria':'Ainda sem comparação';
+ const title=valid?(c.name==='Djan Imóveis'?'Captação imobiliária em contexto':c.name==='Sal da Terra'?'Objetivos de captação distintos':'Variação do indicador'):c.status==='Em iniciação'?'Em iniciação':c.status==='Pontual'?'Atendimento pontual':c.status==='Operação própria'?'Operação própria':'Ainda sem comparação';
  const dir=valid?(p<0?'down':p>0?'up':''):'';
  const value=valid?rdaDelta(first,last):m?(Number.isFinite(last)?deckFmt(last,m):deckFmt(deckTotal(m),m)):'—';
  const caption=m?safeChart(m.label)+(valid?' · '+safeChart(labels[firstIndex])+' → '+safeChart(labels[tail]):' · '+(Number.isFinite(last)?'recorte disponível':'histórico confirmado')):'Dados ainda não confirmados';
  const arrow=(v,i)=>{const delta=rdaPct(vals[i-1],v);return '<div class="deck-flow-arrow"><span>→</span>'+(Number.isFinite(delta)?'<small class="'+(delta<0?'negative':delta>0?'positive':'')+'">'+rdaDelta(vals[i-1],v)+'</small>':'')+'</div>';};
  const flow=vals.filter(Number.isFinite).length>=2&&!m.punctual?'<div class="deck-flow three-month-flow">'+vals.map((v,i)=>(i?arrow(v,i):'')+'<div class="deck-flow-month"><strong>'+deckFmt(v,m)+'</strong><span>'+safeChart(labels[i])+'</span></div>').join('')+'</div>':'';
- const comparison=valid?(m.recentLabels?'Comparação de janelas equivalentes: '+safeChart(labels.join(' × '))+'.':'Comparação em períodos equivalentes: dias 1 a 21 de outubro, novembro e dezembro. Variação acumulada calculada entre o primeiro e o último recorte confirmado.'):'Sem comparação percentual prematura. '+(c.status==='Pontual'?'Ativações em ocasiões específicas.':'A base anterior não é comparável ou não está confirmada.');
- return '<div class="deck-slide"><p class="deck-eyebrow">01 · Evolução do indicador principal</p><h3 class="deck-title">'+title+'</h3><div class="deck-hero"><div><div class="deck-big '+dir+'">'+safeChart(value)+'</div><div class="deck-result-description">'+caption+'</div></div>'+flow+'</div>'+deckSpark(m)+'<p class="deck-foot">'+comparison+'<br>'+safeChart(notes[4])+'</p></div>';
+ const comparison=valid?(m.recentLabels?'Comparação de janelas equivalentes: '+safeChart(labels.join(' × '))+'.':'Comparação em períodos equivalentes: dias 1 a 21 de outubro, novembro e dezembro. Variação de volume entre o primeiro e o último recorte confirmado.'):'Sem comparação percentual prematura. '+(c.status==='Pontual'?'Ativações em ocasiões específicas.':'A base anterior não é comparável ou não está confirmada.');
+ return '<div class="deck-slide"><p class="deck-eyebrow">01 · Evolução do indicador principal</p><h3 class="deck-title">'+title+'</h3><div class="deck-hero"><div><div class="deck-big '+dir+'">'+safeChart(value)+'</div><div class="deck-result-description">'+caption+'</div></div>'+flow+'</div>'+(RDA_CONTEXT[c.name]?.timeline?.length?'':deckSpark(m))+'<p class="deck-foot">'+comparison+'<br>'+safeChart(notes[4])+'</p>'+deckContext(c)+'</div>';
 }
 function deckHighlight(c,notes){
  const title=RDA_HIGHLIGHT_HEADLINES[c.name]||'Destaque da jornada';

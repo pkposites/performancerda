@@ -521,6 +521,54 @@
 @media(max-width:800px){.deck-graphs,.deck-challenges{grid-template-columns:1fr}.deck-controls{margin-left:0}.deck-stage{min-height:280px}.deck-flow{padding-left:0;border-left:0}.deck-tabs{gap:2px}.deck-tab{padding:8px 7px;font-size:12px}}
 @media(max-width:480px){.deck-header{gap:6px}.deck-tabs{justify-content:space-between}.deck-controls{flex:1 1 100%;justify-content:flex-end}.deck-metric-label{width:100%}.deck-metric{width:100%}.deck-challenges{gap:20px}}
 
+
+/* Tema escuro para apresentação: grafite azul, contraste claro, sem excesso de cor */
+:root{color-scheme:dark;--bg:#0c111c;--card:#151d2b;--bg-soft:#1d283a;--text:#ebf1f9;--text-soft:#b7c6d9;--text-faint:#99afc7;--border:#2b3a50;--shadow:0 12px 30px rgba(0,0,0,.18);--green:#65d5b2;--green-bg:#153a35;--red:#f3a0ab;--red-bg:#412b38;--amber:#efc079;--amber-bg:#3f3425;--blue:#82b9f5}
+body{background:radial-gradient(ellipse at 10% 0%,#182944 0,transparent 42%),#0c111c;color:var(--text)}
+.topbar{background:#121e30;border-color:#2c415d;box-shadow:0 8px 24px #050a1280}
+.brand-text h1{color:#f4f7fc}.brand-text p{color:#afc0d5}
+.rda-tabs{background:#19283d;border-color:#34465e}.rda-tabs .tab-btn{color:#b9cbe0}.rda-tabs .tab-btn.active{color:#f1f6ff;background:#345477;box-shadow:inset 0 0 0 1px #567ba9}.rda-tabs .tab-btn:not(.active):hover{background:#2b405a;color:#fff}
+.reference-note,.footer-bar,.footer-bar .left,.performance-filter{color:#a9bbd0}
+.work-overview,.list-card,.stat-chip{background:#151d2b;border-color:#2b3a50}
+.work-overview summary,.work-technical summary{color:#c1d3e9}
+.list-head h3{color:#f0f5fb}.list-head span{color:#a0b4ca}.list-head{border-color:#2b3a50}
+.clients-grid .row[data-bucket]{background:#151d2b;color:#e4edf7;border-bottom-color:#2b394d}
+.clients-grid .row[data-bucket]:hover,.clients-grid .row[data-bucket].selected{background:#22334b}
+.clients-grid .row[data-bucket].selected{box-shadow:inset 3px 0 #80b4ed}
+.clients-grid .row[data-bucket].selected .row-name b{color:#f0f6ff}
+.row-meta,.rda-open-label{color:#a8bdd6}
+.bucket-head[data-bucket]{background:#202d41;color:#b8c9df;border-top-color:#34445d}
+.bucket-head[data-bucket="queda"]{background:#362632;color:#f2a1ac}
+.bucket-head[data-bucket="alta"]{background:#173833;color:#78d9bc}
+.bucket-head[data-bucket="flat"]{background:#263447;color:#c3cee0}
+.client-detail{background:#101a2a;border-left-color:#658eb8;border-bottom-color:#2b3a50}
+.work-kicker{color:#a1b9d5}.work-status,.presence-tag,.archive-row .presence-tag{background:#20324a;color:#c2d8f2;border-color:#395270}
+.direction{color:#bcd0e7;background:#23364e}.direction.up{color:#79dfbf;background:#183c35}.direction.down{color:#f6a5b0;background:#442c38}
+.archive-heading{background:#20314a;color:#b5c9e1;border-left-color:#6d99c5}.archive-row{background:#151d2b;color:#e4edf7;border-bottom-color:#2b3a50}
+.search-toggle,#searchInput,#sortSelect,.deck-arrow,.deck-metric{background:#1b293d;color:#e6effa;border-color:#3c5069}
+.search-toggle:hover,.search-toggle[aria-expanded="true"],.deck-arrow:not(:disabled):hover{background:#304963;border-color:#729ac6;color:#fff}
+#searchInput::placeholder{color:#9eb3cc}.deck-metric option,#sortSelect option{background:#1b293d;color:#e6effa}
+.deck-header h2,.deck-title,.deck-challenges h3{color:#f1f5fa}
+.deck-tabs,.deck-inline-stats,.deck-next,.deck-flow{border-color:#33465e}
+.deck-tab{color:#9eb3ca}.deck-tab:hover{color:#e3f0ff;background:#21354c}.deck-tab[aria-current="step"]{background:#2a4565;color:#f2f7ff}
+.deck-counter,.deck-eyebrow,.deck-metric-label,.deck-inline-stats span,.deck-flow span{color:#a1b6d0}
+.deck-big,.deck-flow strong,.deck-inline-stats b{color:#eaf3ff;text-shadow:0 2px 16px rgba(99,167,236,.10)}
+.deck-big.up{color:#65d5b2}.deck-big.down{color:#f18e9e}
+.deck-result-description,.deck-graph h4{color:#c4d7ed}.deck-flow-arrow{color:#7797bd}
+.deck-statement,.deck-challenges p{color:#d3e0ef}.deck-statement strong{color:#f2f7fe}
+.deck-foot,.deck-subtle,.deck-details,.deck-next,.rda-meta-note,.chart-period,.chart-foot,.chart-empty{color:#a8bdd3}
+.deck-details summary{color:#8ebcf1}
+.deck-challenges section{border-color:#ed8596}.deck-challenges section:last-child{border-color:#5dc8ac}
+.rda-table{color:#d2e0ee}.rda-table th,.rda-table td{border-bottom-color:#304158}.rda-table th{color:#a4bdd6;background:#1d2d42}
+.rda-stat,.rda-chart-block,.work-chart{background:#152236;border-color:#30435b;color:#dce8f6}.rda-stat span{color:#adc4de}.rda-stat b,.rda-chart-block h4{color:#e6f0ff}
+.rda-metrics-list button{background:#192a3f;color:#b6cbe3;border-color:#3b526c}.rda-metrics-list button[aria-pressed="true"]{background:#284565;border-color:#7aa9d9;box-shadow:inset 3px 0 #7aa9d9}.rda-metrics-list b{color:#e6f0ff}
+.chart-grid{stroke:#30445d}.chart-axis{fill:#b2c9e2}.chart-value{fill:#e6f0ff!important}
+.chart-viewport path[stroke="#2f5983"]{stroke:#7eb7f6}.chart-viewport path[stroke="#b98239"]{stroke:#f0bd77}
+.chart-viewport circle[fill="#2f5983"]{fill:#7eb7f6;stroke:#101a2a}
+.chart-viewport circle[stroke="#b98239"]{fill:#101a2a;stroke:#f0bd77}
+.chart-viewport text[style*="#936b30"]{fill:#f0bd77!important}
+.deck-tab:focus-visible,.deck-arrow:focus-visible,.deck-metric:focus-visible,.search-toggle:focus-visible,#searchInput:focus-visible,#sortSelect:focus-visible{outline-color:#8ac1fa}
+
 </style>
 </head>
 <body>
@@ -1478,11 +1526,11 @@ renderRows=function(){
  if(!list.length){wrap.innerHTML='<div style="padding:24px 18px;color:var(--text-faint)">Nenhum cliente encontrado nesta seleção.</div>';return;}
  let prev=null;
  wrap.innerHTML=list.map(c=>{let m=rdaMain(c),p=val(c),group=rdaGroup(c),id=CLIENTS.indexOf(c),opened=c.name===selectedName;let header=prev!==group&&sortMode==='healthAsc'?'<div class="bucket-head" data-bucket="'+group+'">'+rdaGroups[group]+' <span class="num">('+list.filter(x=>rdaGroup(x)===group).length+')</span></div>':'';prev=group;
- const tag=p===null?'Sem comparação':(p===0?'Estável':rdaDelta(m.m[m.m.length-2],m.m[m.m.length-1])),color=p===null||p===0?'#55708e':p<0?'#91314b':'#245e4c';
+ const tag=p===null?'Sem comparação':(p===0?'Estável':rdaDelta(m.m[m.m.length-2],m.m[m.m.length-1])),color=p===null||p===0?'#8fa9c8':p<0?'#ef8c9f':'#64d2af';
  const neutral=(sortMode==='portfolio'||sortMode==='name')&&!onlyTrafficDrop;
  const status=['Em iniciação','Pontual','Operação própria'].includes(c.status)?c.status:null;
  const metric=status?(status==='Pontual'?'Atendimento pontual':status+' · '+(m?safeChart(m.label):'Dados em verificação')):neutral?(m?safeChart(m.label):'Dados em verificação'):(m?(safeChart(m.label)+' · '+rdaNum(m.m[m.m.length-1])):'Dados não confirmados');
- return header+'<button type="button" class="row '+(opened?'selected':'')+'" data-client="'+id+'" data-bucket="'+(neutral?'neutral':group)+'" id="client-row-'+id+'" aria-expanded="'+opened+'" aria-controls="detail-'+id+'"><span class="row-name"><span class="dot" style="background:'+(neutral?'#6a7991':color)+'"></span><b>'+safeChart(c.name)+'</b></span><span class="row-meta">'+metric+'</span><span class="row-badges">'+(neutral?'<span class="rda-open-label">'+(opened?'Recolher':'Ver detalhes')+'</span>':'<span class="presence-tag direction '+(p!==null&&p<0?'down':p!==null&&p>0?'up':'flat')+'">'+tag+'</span>')+'<span class="row-chevron" aria-hidden="true"></span></span></button><section class="detail client-detail" id="detail-'+id+'" aria-labelledby="client-row-'+id+'" '+(opened?'':'hidden')+'></section>';
+ return header+'<button type="button" class="row '+(opened?'selected':'')+'" data-client="'+id+'" data-bucket="'+(neutral?'neutral':group)+'" id="client-row-'+id+'" aria-expanded="'+opened+'" aria-controls="detail-'+id+'"><span class="row-name"><span class="dot" style="background:'+(neutral?'#91abc8':color)+'"></span><b>'+safeChart(c.name)+'</b></span><span class="row-meta">'+metric+'</span><span class="row-badges">'+(neutral?'<span class="rda-open-label">'+(opened?'Recolher':'Ver detalhes')+'</span>':'<span class="presence-tag direction '+(p!==null&&p<0?'down':p!==null&&p>0?'up':'flat')+'">'+tag+'</span>')+'<span class="row-chevron" aria-hidden="true"></span></span></button><section class="detail client-detail" id="detail-'+id+'" aria-labelledby="client-row-'+id+'" '+(opened?'':'hidden')+'></section>';
  }).join('');renderDetail();
 };
 

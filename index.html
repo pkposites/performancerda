@@ -578,6 +578,23 @@ body{background:radial-gradient(ellipse at 10% 0%,#182944 0,transparent 42%),#0c
 .deck-flow-arrow small{font-size:12px;white-space:nowrap;font-weight:750;color:#a2b5cb}
 .deck-flow-arrow small.positive{color:#65d5b2}.deck-flow-arrow small.negative{color:#f18e9e}
 @media(max-width:540px){.deck-flow.three-month-flow{gap:7px;flex-wrap:nowrap;max-width:100%;overflow-x:auto;padding-bottom:7px}.deck-flow-month strong{font-size:22px}.deck-flow-month span{font-size:11px;white-space:nowrap}.deck-flow-arrow small{font-size:10px}.deck-flow-arrow span{font-size:16px}}
+
+/* Ordem personalizada: alça discreta, arraste e atalhos acessíveis */
+.order-row{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);align-items:stretch;border-bottom:1px solid var(--border);min-width:0}
+.order-row>.row[data-bucket]{border-bottom:0;min-width:0;padding-left:7px}
+.order-grip{border:0;border-right:1px solid transparent;background:transparent;color:#7792b2;display:grid;place-items:center;width:36px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:0;min-height:44px}
+.order-grip svg{width:17px;height:23px;fill:currentColor}
+.order-grip:hover,.order-grip:focus-visible{color:#c4def9;background:#23364b}
+.order-grip:focus-visible{outline:2px solid #8ac1fa;outline-offset:-3px}
+.order-row:has(.row.selected)>.order-grip{background:#22334b;color:#9fbbdc}
+.order-row.reorder-dragging{opacity:.48}
+.order-row.reorder-dragging .order-grip{cursor:grabbing}
+.order-row.drop-before::before,.order-row.drop-after::after{content:"";position:absolute;left:7px;right:7px;height:3px;border-radius:3px;background:#78b6fa;box-shadow:0 0 12px #559de7a0;z-index:8;pointer-events:none}
+.order-row.drop-before::before{top:-2px}.order-row.drop-after::after{bottom:-2px}
+.order-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.order-tip{color:#91a8c2;font-size:12px}
+@media(max-width:540px){.order-row{grid-template-columns:31px minmax(0,1fr)}.order-grip{width:31px}.order-row>.row[data-bucket]{padding-left:5px}}
+
 </style>
 </head>
 <body>
@@ -603,7 +620,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#182944 0,transparent 42%),#0c
       <div class="list-card">
         <div class="list-head">
           <div class="portfolio-headline">
-            <div class="portfolio-heading"><h3>Carteira de clientes</h3><span>Clique em um cliente para abrir ou recolher os detalhes.</span></div>
+            <div class="portfolio-heading"><h3>Carteira de clientes</h3><span>Clique para abrir os detalhes. <span class="order-tip">Arraste pela alça para ordenar.</span></span></div>
             <div class="portfolio-controls">
               <div class="client-search" id="clientSearch">
                 <button type="button" class="search-toggle" id="searchToggle" aria-label="Buscar cliente" aria-controls="searchInput" aria-expanded="false" title="Buscar cliente"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></svg></button>
@@ -620,7 +637,7 @@ body{background:radial-gradient(ellipse at 10% 0%,#182944 0,transparent 42%),#0c
           </div>
           <details class="performance-filter"><summary>Filtros de desempenho</summary><label style="display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12.5px;color:var(--text-soft);cursor:pointer;"><input type="checkbox" id="quedaTrafegoToggle" style="width:15px;height:15px;cursor:pointer;"> Mostrar apenas quedas no indicador principal (dez × nov, 1 a 21)</label></details>
         </div>
-        <div class="rows" id="rows"></div>
+        <div class="rows" id="rows"></div><span class="order-live" id="orderLive" role="status" aria-live="polite"></span>
       </div>
     </div>
   </section>
@@ -1523,9 +1540,80 @@ statStrip=function(){
  const n=CLIENTS.filter(c=>RDA2026[c.name]?.length).length;
  document.getElementById('statStrip').innerHTML='<div class="stat-strip"><div class="stat-chip"><div class="n num">'+CLIENTS.length+'</div><div class="l">Clientes na carteira</div></div><div class="stat-chip"><div class="n num">'+n+'</div><div class="l">Séries de mídia confirmadas</div></div><div class="stat-chip"><div class="n num">'+(CLIENTS.length-n)+'</div><div class="l">Histórico não confirmado</div></div></div><p class="rda-meta-note">Fonte: Meta Ads e Google Ads · recorte até 21/12/2026. Meta e Google reconferidos em 22/12 nas contas disponíveis. Nenhum indicador de mídia comprova venda ou início contratual de gestão. Não calculamos termômetros com notas antigas.</p>';
 };
+
+const defaultPortfolioOrder=CLIENTS.map(c=>c.name);
+const orderStorageKey='rda-portfolio-order-v1';
+function normalizePortfolioOrder(input){const vals=Array.isArray(input)?input.filter(n=>defaultPortfolioOrder.includes(n)):[];return [...new Set(vals.concat(defaultPortfolioOrder))];}
+function getPortfolioOrder(){try{return normalizePortfolioOrder(JSON.parse(localStorage.getItem(orderStorageKey)||'[]'));}catch{return defaultPortfolioOrder.slice();}}
+let portfolioOrder=getPortfolioOrder();
+const gripIcon='<svg viewBox="0 0 18 24" aria-hidden="true"><circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/></svg>';
+function canReorder(){return sortMode==='portfolio'&&!onlyTrafficDrop&&!searchTerm.trim();}
+function movePortfolio(name, beforeName, focus=false){
+ if(!defaultPortfolioOrder.includes(name))return false;
+ const next=portfolioOrder.filter(n=>n!==name), idx=beforeName===null?next.length:next.indexOf(beforeName);
+ if(idx<0)return false;next.splice(idx,0,name);
+ if(next.join('|')===portfolioOrder.join('|'))return false;
+ portfolioOrder=next;try{localStorage.setItem(orderStorageKey,JSON.stringify(next));}catch{}
+ renderRows();const live=document.getElementById('orderLive');if(live)live.textContent=name+' movido para a posição '+(next.indexOf(name)+1)+' de '+next.length+'.';
+ if(focus)document.querySelector('[data-reorder="'+CLIENTS.findIndex(c=>c.name===name)+'"]')?.focus({preventScroll:true});
+ return true;
+}
+function movePortfolioByKey(name,key){
+ const i=portfolioOrder.indexOf(name);if(i<0)return false;
+ if(key==='ArrowUp'&&i>0)return movePortfolio(name,portfolioOrder[i-1],true);
+ if(key==='ArrowDown'&&i<portfolioOrder.length-1)return movePortfolio(name,portfolioOrder[i+2]??null,true);
+ if(key==='Home')return movePortfolio(name,portfolioOrder[0],true);
+ if(key==='End')return movePortfolio(name,null,true);
+ return false;
+}
+let dragOrder=null;
+let dragRAF=0;
+function clearOrderMarkers(){document.querySelectorAll('.order-row.drop-before,.order-row.drop-after').forEach(e=>e.classList.remove('drop-before','drop-after'));}
+function markOrderTarget(){
+ if(!dragOrder?.active)return;clearOrderMarkers();
+ const rows=[...document.querySelectorAll('.order-row[data-order-row]')].filter(e=>Number(e.dataset.orderRow)!==dragOrder.id);
+ if(!rows.length)return;
+ const before=rows.find(e=>dragOrder.y<e.getBoundingClientRect().top+e.getBoundingClientRect().height/2);
+ dragOrder.before=before?CLIENTS[Number(before.dataset.orderRow)].name:null;
+ (before||rows.at(-1)).classList.add(before?'drop-before':'drop-after');
+}
+function orderAutoScroll(){
+ if(!dragOrder?.active){dragRAF=0;return;}
+ const edge=65, y=dragOrder.y, h=window.innerHeight;
+ const d=y<edge?-Math.ceil((edge-y)*.22):y>h-edge?Math.ceil((y-(h-edge))*.22):0;
+ if(d){window.scrollBy(0,d);markOrderTarget();}
+ dragRAF=requestAnimationFrame(orderAutoScroll);
+}
+const orderWrap=document.getElementById('rows');
+orderWrap.addEventListener('pointerdown',e=>{
+ const grip=e.target.closest('[data-reorder]');if(!grip||!canReorder()||e.button!==0)return;
+ const id=Number(grip.dataset.reorder), shell=grip.closest('.order-row');if(!CLIENTS[id]||!shell)return;
+ dragOrder={id,grip,shell,pointer:e.pointerId,start:e.clientY,y:e.clientY,active:false,before:null};
+ grip.setPointerCapture?.(e.pointerId);
+});
+orderWrap.addEventListener('pointermove',e=>{
+ if(!dragOrder||e.pointerId!==dragOrder.pointer)return;dragOrder.y=e.clientY;
+ if(!dragOrder.active&&Math.abs(e.clientY-dragOrder.start)>5){dragOrder.active=true;dragOrder.shell.classList.add('reorder-dragging');if(!dragRAF)dragRAF=requestAnimationFrame(orderAutoScroll);}
+ if(dragOrder.active){e.preventDefault();markOrderTarget();}
+});
+function finishOrderDrag(e,cancel=false){
+ if(!dragOrder||e.pointerId!==dragOrder.pointer)return;
+ const state=dragOrder;dragOrder=null;if(dragRAF){cancelAnimationFrame(dragRAF);dragRAF=0;}
+ clearOrderMarkers();state.shell.classList.remove('reorder-dragging');
+ if(state.active&&!cancel){e.preventDefault();movePortfolio(CLIENTS[state.id].name,state.before);}
+}
+orderWrap.addEventListener('pointerup',e=>finishOrderDrag(e));
+orderWrap.addEventListener('pointercancel',e=>finishOrderDrag(e,true));
+orderWrap.addEventListener('lostpointercapture',e=>finishOrderDrag(e,true));
+orderWrap.addEventListener('keydown',e=>{
+ const grip=e.target.closest('[data-reorder]');if(!grip||!canReorder()||!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+ e.preventDefault();e.stopPropagation();movePortfolioByKey(CLIENTS[Number(grip.dataset.reorder)].name,e.key);
+});
 renderRows=function(){
  const wrap=document.getElementById('rows');let list=CLIENTS.filter(c=>c.name.toLocaleLowerCase('pt-BR').includes(searchTerm.toLocaleLowerCase('pt-BR')));
  if(onlyTrafficDrop)list=list.filter(c=>rdaTrend(rdaMain(c))<0);
+ const manual=canReorder();
+ if(sortMode==='portfolio')list.sort((a,b)=>portfolioOrder.indexOf(a.name)-portfolioOrder.indexOf(b.name));
  const val=c=>rdaTrend(rdaMain(c)),vol=c=>{const mm=rdaMain(c)?.m??[];return mm[mm.length-1]??-1;}; const ord={queda:0,alta:1,flat:2,semLeitura:3};
  if(sortMode==='healthAsc')list.sort((a,b)=>(val(a)??Infinity)-(val(b)??Infinity));
  else if(sortMode==='healthDesc')list.sort((a,b)=>(val(b)??-Infinity)-(val(a)??-Infinity));
@@ -1540,7 +1628,7 @@ renderRows=function(){
  const neutral=(sortMode==='portfolio'||sortMode==='name')&&!onlyTrafficDrop;
  const status=['Em iniciação','Pontual','Operação própria'].includes(c.status)?c.status:null;
  const metric=status?(status==='Pontual'?'Atendimento pontual':status+' · '+(m?safeChart(m.label):'Dados em verificação')):neutral?(m?safeChart(m.label):'Dados em verificação'):(m?(safeChart(m.label)+' · '+rdaNum(m.m[m.m.length-1])):'Dados não confirmados');
- return header+'<button type="button" class="row '+(opened?'selected':'')+'" data-client="'+id+'" data-bucket="'+(neutral?'neutral':group)+'" id="client-row-'+id+'" aria-expanded="'+opened+'" aria-controls="detail-'+id+'"><span class="row-name"><span class="dot" style="background:'+(neutral?'#91abc8':color)+'"></span><b>'+safeChart(c.name)+'</b></span><span class="row-meta">'+metric+'</span><span class="row-badges">'+(neutral?'<span class="rda-open-label">'+(opened?'Recolher':'Ver detalhes')+'</span>':'<span class="presence-tag direction '+(p!==null&&p<0?'down':p!==null&&p>0?'up':'flat')+'">'+tag+'</span>')+'<span class="row-chevron" aria-hidden="true"></span></span></button><section class="detail client-detail" id="detail-'+id+'" aria-labelledby="client-row-'+id+'" '+(opened?'':'hidden')+'></section>';
+ return header+(manual?'<div class="order-row" data-order-row="'+id+'"><button type="button" class="order-grip" data-reorder="'+id+'" aria-label="Mover '+safeChart(c.name)+'; use seta para cima ou para baixo" title="Arraste para mover ou use as setas do teclado">'+gripIcon+'</button>':'')+'<button type="button" class="row '+(opened?'selected':'')+'" data-client="'+id+'" data-bucket="'+(neutral?'neutral':group)+'" id="client-row-'+id+'" aria-expanded="'+opened+'" aria-controls="detail-'+id+'"><span class="row-name"><span class="dot" style="background:'+(neutral?'#91abc8':color)+'"></span><b>'+safeChart(c.name)+'</b></span><span class="row-meta">'+metric+'</span><span class="row-badges">'+(neutral?'<span class="rda-open-label">'+(opened?'Recolher':'Ver detalhes')+'</span>':'<span class="presence-tag direction '+(p!==null&&p<0?'down':p!==null&&p>0?'up':'flat')+'">'+tag+'</span>')+'<span class="row-chevron" aria-hidden="true"></span></span></button>'+(manual?'</div>':'')+'<section class="detail client-detail" id="detail-'+id+'" aria-labelledby="client-row-'+id+'" '+(opened?'':'hidden')+'></section>';
  }).join('');renderDetail();
 };
 

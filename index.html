@@ -432,6 +432,8 @@
   @media(max-width:900px){.rda-chart-pair{grid-template-columns:1fr}.rda-metrics-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:540px){.rda-metrics-list,.rda-stats{grid-template-columns:1fr}.rda-stat b{font-size:16px}}
 
+
+.performance-filter{margin-top:9px;color:#53647d;font-size:12px}.performance-filter summary{cursor:pointer;width:max-content;font-weight:600}.row[data-bucket="neutral"]{border-left-color:transparent;background:transparent}.row[data-bucket="neutral"]:hover,.row[data-bucket="neutral"].selected{background:#e9eef7}.rda-open-label{color:#65748a;font-size:12px;font-weight:600;white-space:nowrap}@media(max-width:540px){.rda-open-label{display:none}}
 </style>
 </head>
 <body>
@@ -452,7 +454,7 @@
 
   <!-- CLIENTES -->
   <section class="view active" id="view-clients">
-    <p class="reference-note">Dados verificados em 21/12/2026 · últimos 3 meses comparados de 1 a 21 · histórico anual de jan a dez (dezembro parcial). A entrega da conta não comprova o período contratual de gestão.</p>
+    <p class="reference-note">Carteira em 21/12/2026 · abra cada cliente para consultar os resultados, os objetivos e o período de gestão.</p>
     <div class="clients-grid">
       <div class="list-card">
         <div class="list-head">
@@ -461,16 +463,14 @@
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
             <input type="text" id="searchInput" placeholder="Buscar cliente..." style="flex:1;min-width:120px;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:'Inter',sans-serif;font-size:13px;background:var(--bg-soft);color:var(--text);">
             <select id="sortSelect" style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:'Inter',sans-serif;font-size:12.5px;background:var(--bg-soft);color:var(--text);">
-              <option value="healthAsc">Maior queda primeiro</option>
-              <option value="healthDesc">Maior crescimento primeiro</option>
-              <option value="meta">Maior volume comparável</option>
+              <option value="portfolio" selected>Visão geral da carteira</option>
               <option value="name">Ordem alfabética</option>
+              <option value="meta">Maior volume comparável</option>
+              <option value="healthDesc">Maior crescimento primeiro</option>
+              <option value="healthAsc">Maior queda primeiro</option>
             </select>
           </div>
-          <label style="display:flex;align-items:center;gap:7px;margin-top:10px;font-size:12.5px;color:var(--text-soft);cursor:pointer;">
-            <input type="checkbox" id="quedaTrafegoToggle" style="width:15px;height:15px;cursor:pointer;">
-            Mostrar só quedas no indicador principal (dez × nov, 1 a 21)
-          </label>
+          <details class="performance-filter"><summary>Filtros de desempenho</summary><label style="display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12.5px;color:var(--text-soft);cursor:pointer;"><input type="checkbox" id="quedaTrafegoToggle" style="width:15px;height:15px;cursor:pointer;"> Mostrar apenas quedas no indicador principal (dez × nov, 1 a 21)</label></details>
         </div>
         <div class="rows" id="rows"></div>
       </div>
@@ -972,7 +972,7 @@ function statStrip(){
 }
 
 let selectedName = null;
-let sortMode = 'healthAsc';
+let sortMode = 'portfolio';
 let searchTerm = '';
 let onlyTrafficDrop = false;
 
@@ -1363,21 +1363,22 @@ renderRows=function(){
  if(sortMode==='healthAsc')list.sort((a,b)=>(val(a)??Infinity)-(val(b)??Infinity));
  else if(sortMode==='healthDesc')list.sort((a,b)=>(val(b)??-Infinity)-(val(a)??-Infinity));
  else if(sortMode==='meta')list.sort((a,b)=>vol(b)-vol(a));
- else list.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+ else if(sortMode==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
  if(sortMode==='healthAsc')list.sort((a,b)=>ord[rdaGroup(a)]-ord[rdaGroup(b)]);
  if(!list.some(c=>c.name===selectedName))selectedName=null;
  if(!list.length){wrap.innerHTML='<div style="padding:24px 18px;color:var(--text-faint)">Nenhum cliente encontrado nesta seleção.</div>';return;}
  let prev=null;
  wrap.innerHTML=list.map(c=>{let m=rdaMain(c),p=val(c),group=rdaGroup(c),id=CLIENTS.indexOf(c),opened=c.name===selectedName;let header=prev!==group&&sortMode==='healthAsc'?'<div class="bucket-head" data-bucket="'+group+'">'+rdaGroups[group]+' <span class="num">('+list.filter(x=>rdaGroup(x)===group).length+')</span></div>':'';prev=group;
  const tag=p===null?'Sem comparação':(p===0?'Estável':rdaDelta(m.m[1],m.m[2])),color=p===null||p===0?'#55708e':p<0?'#91314b':'#245e4c';
- const metric=m?(safeChart(m.label)+' · '+rdaNum(m.m[2])):'Dados não confirmados';
- return header+'<button type="button" class="row '+(opened?'selected':'')+'" data-client="'+id+'" data-bucket="'+group+'" id="client-row-'+id+'" aria-expanded="'+opened+'" aria-controls="detail-'+id+'"><span class="row-name"><span class="dot" style="background:'+color+'"></span><b>'+safeChart(c.name)+'</b></span><span class="row-meta">'+metric+'</span><span class="row-badges"><span class="presence-tag direction '+(p!==null&&p<0?'down':p!==null&&p>0?'up':'flat')+'">'+tag+'</span><span class="row-chevron" aria-hidden="true"></span></span></button><section class="detail client-detail" id="detail-'+id+'" aria-labelledby="client-row-'+id+'" '+(opened?'':'hidden')+'></section>';
+ const neutral=(sortMode==='portfolio'||sortMode==='name')&&!onlyTrafficDrop;
+ const metric=neutral?(m?safeChart(m.label):'Dados em verificação'):(m?(safeChart(m.label)+' · '+rdaNum(m.m[2])):'Dados não confirmados');
+ return header+'<button type="button" class="row '+(opened?'selected':'')+'" data-client="'+id+'" data-bucket="'+(neutral?'neutral':group)+'" id="client-row-'+id+'" aria-expanded="'+opened+'" aria-controls="detail-'+id+'"><span class="row-name"><span class="dot" style="background:'+(neutral?'#6a7991':color)+'"></span><b>'+safeChart(c.name)+'</b></span><span class="row-meta">'+metric+'</span><span class="row-badges">'+(neutral?'<span class="rda-open-label">'+(opened?'Recolher':'Ver detalhes')+'</span>':'<span class="presence-tag direction '+(p!==null&&p<0?'down':p!==null&&p>0?'up':'flat')+'">'+tag+'</span>')+'<span class="row-chevron" aria-hidden="true"></span></span></button><section class="detail client-detail" id="detail-'+id+'" aria-labelledby="client-row-'+id+'" '+(opened?'':'hidden')+'></section>';
  }).join('');renderDetail();
 };
 renderDetail=function(){
  const c=getSelectedClient();if(!c)return;const idx=CLIENTS.indexOf(c),el=document.getElementById('detail-'+idx);if(!el)return;
  const all=RDA2026[c.name]||[], notes=RDA2026_NOTES[c.name], googleMissing=['Horto Grande Rio','Mário Gás','Djan Imóveis'].includes(c.name);
- el.innerHTML='<div class="detail-head work-detail-head"><div><p class="work-kicker">Desempenho · 2026</p><h2>'+safeChart(c.name)+'</h2></div><span class="presence-tag work-status">'+(all.length?'Histórico confirmado':'Em verificação')+'</span></div>'+
+ el.innerHTML='<div class="detail-head work-detail-head"><div><p class="work-kicker">Histórico da conta · 2026</p><h2>'+safeChart(c.name)+'</h2></div><span class="presence-tag work-status">'+(all.length?'Histórico confirmado':'Em verificação')+'</span></div>'+
  '<p class="rda-meta-note"><b>Período da gestão:</b> '+safeChart(notes[4])+'</p>'+
  '<section class="work-chart"><div class="work-chart-toolbar"><div><h3>Evolução por objetivo</h3><p>Selecione a métrica; não somamos ações de objetivos distintos.</p></div></div>'+
  (all.length?'<div class="rda-metrics-list" style="margin-top:12px">'+all.map((m,i)=>'<button type="button" data-rda-metric="'+i+'" aria-pressed="'+(i===0)+'">'+safeChart(m.label)+'<b>'+rdaNum(m.m[2])+' <span style="font-size:11px;font-weight:500;color:#52657e">dez 1–21</span></b><span>'+rdaDelta(m.m[1],m.m[2])+' vs nov</span></button>').join('')+'</div>':'')+'<div id="rda-body-'+idx+'" aria-live="polite">'+rdaDetailChart(all[0])+'</div></section>'+

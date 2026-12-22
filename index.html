@@ -595,6 +595,43 @@ body{background:radial-gradient(ellipse at 10% 0%,#182944 0,transparent 42%),#0c
 .order-tip{color:#91a8c2;font-size:12px}
 @media(max-width:540px){.order-row{grid-template-columns:31px minmax(0,1fr)}.order-grip{width:31px}.order-row>.row[data-bucket]{padding-left:5px}}
 
+
+/* Identidade visual de cada cliente; cor independente de alta/queda */
+.client-mark{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:8px;letter-spacing:.035em;font:800 10px Manrope,Inter,sans-serif;color:var(--client-accent);background:color-mix(in srgb,var(--client-accent) 13%,#172338);border:1px solid color-mix(in srgb,var(--client-accent) 35%,#34465e)}
+.clients-grid .row.selected .client-mark{box-shadow:0 0 14px color-mix(in srgb,var(--client-accent) 18%,transparent)}
+.deck-client-heading{display:flex;align-items:center;gap:12px;min-width:0}
+.deck-client-heading .client-mark{width:43px;height:43px;flex-basis:43px;font-size:15px;border-radius:11px}
+.deck-shell{--client-accent:#88b3fa}
+.deck-shell .deck-tab[aria-current="step"]{background:color-mix(in srgb,var(--client-accent) 19%,#1b2b40);color:#f3f8ff;box-shadow:inset 0 -2px var(--client-accent)}
+.deck-progress{display:flex;gap:5px;margin-top:8px}
+.deck-progress i{height:3px;flex:1;background:#293a51;border-radius:9px;overflow:hidden;position:relative}
+.deck-progress i.done{background:color-mix(in srgb,var(--client-accent) 42%,#293a51)}
+.deck-progress i.current::before{content:"";position:absolute;inset:0;background:var(--client-accent);transform-origin:left;animation:deckProgress .42s ease-out both;border-radius:inherit;box-shadow:0 0 10px color-mix(in srgb,var(--client-accent) 45%,transparent)}
+@keyframes deckProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.deck-shell .deck-stage{position:relative;isolation:isolate;background:radial-gradient(ellipse at 100% 80%,color-mix(in srgb,var(--client-accent) 8%,#101a2a),transparent 57%);border-radius:14px}
+.deck-shell .deck-slide{position:relative;z-index:1;animation:deckForwardGraphic .35s cubic-bezier(.22,.7,.26,1) both}
+.deck-shell .deck-stage[data-direction="back"] .deck-slide{animation:deckBackGraphic .35s cubic-bezier(.22,.7,.26,1) both}
+@keyframes deckForwardGraphic{from{opacity:0;transform:translateX(42px) scale(.985)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes deckBackGraphic{from{opacity:0;transform:translateX(-42px) scale(.985)}to{opacity:1;transform:translateX(0) scale(1)}}
+.deck-decoration{position:absolute;right:-10px;bottom:-28px;width:min(36%,500px);height:auto;color:var(--client-accent);opacity:.12;z-index:0;pointer-events:none;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--client-accent) 18%,transparent));animation:deckArt .55s ease-out both}
+@keyframes deckArt{from{opacity:0;transform:translate(20px,20px)}to{opacity:.12;transform:translate(0,0)}}
+.deck-shell .deck-eyebrow{display:flex;align-items:center;gap:8px;color:var(--client-accent)}
+.deck-shell .deck-eyebrow::before{content:"";width:22px;height:2px;border-radius:4px;background:var(--client-accent);box-shadow:0 0 12px color-mix(in srgb,var(--client-accent) 35%,transparent)}
+.deck-spark{width:min(100%,300px);margin-top:24px;display:flex;align-items:center;gap:12px;color:var(--client-accent);opacity:.9}
+.deck-spark svg{width:160px;height:45px;flex-shrink:0;overflow:visible}
+.deck-spark span{font-size:12px;color:#a8bdd3}
+.deck-spark .spark-line{stroke-dasharray:1;stroke-dashoffset:1;animation:deckLine .65s .1s ease forwards}
+@keyframes deckLine{to{stroke-dashoffset:0}}
+.deck-shell .deck-statement{border-left:3px solid var(--client-accent);padding-left:clamp(14px,1.75vw,26px);max-width:min(1100px,90%);text-shadow:0 2px 18px #0c111c}
+.deck-shell .deck-challenges h3{display:flex;align-items:center;gap:10px}
+.deck-shell .deck-challenges h3 svg{width:24px;height:24px;color:#f18e9e;flex:0 0 auto}
+.deck-shell .deck-challenges section:last-child h3 svg{color:#65d5b2}
+.deck-shell .deck-graph .chart-viewport svg{animation:chartFade .48s .08s both}
+@keyframes chartFade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){.deck-decoration{width:52%;opacity:.08;right:-8px}.deck-shell .deck-statement{max-width:100%}.deck-client-heading .client-mark{width:35px;height:35px;flex-basis:35px;font-size:12px}}
+@media(max-width:420px){.client-mark{width:24px;height:24px;flex-basis:24px;font-size:9px}.deck-spark{margin-top:10px}.deck-spark svg{width:125px}}
+@media(prefers-reduced-motion:reduce){.deck-shell .deck-slide,.deck-progress i.current::before,.deck-decoration,.deck-spark .spark-line,.deck-shell .chart-viewport svg{animation:none!important}.deck-spark .spark-line{stroke-dashoffset:0}}
+
 </style>
 </head>
 <body>
@@ -1541,6 +1578,26 @@ statStrip=function(){
  document.getElementById('statStrip').innerHTML='<div class="stat-strip"><div class="stat-chip"><div class="n num">'+CLIENTS.length+'</div><div class="l">Clientes na carteira</div></div><div class="stat-chip"><div class="n num">'+n+'</div><div class="l">Séries de mídia confirmadas</div></div><div class="stat-chip"><div class="n num">'+(CLIENTS.length-n)+'</div><div class="l">Histórico não confirmado</div></div></div><p class="rda-meta-note">Fonte: Meta Ads e Google Ads · recorte até 21/12/2026. Meta e Google reconferidos em 22/12 nas contas disponíveis. Nenhum indicador de mídia comprova venda ou início contratual de gestão. Não calculamos termômetros com notas antigas.</p>';
 };
 
+
+const clientAccentPalette=['#90bdf7','#78d2cb','#e8c27d','#b7a2f2','#7fcce3','#eaa7c5','#9eb7f2','#a8d0ad','#cfb0e6','#83c3d9','#e3ae87','#a4b3de','#d7a7e1','#8dc4a6','#9eb5e8','#d9c18f','#90c4e7'];
+function clientAccent(c){const index=CLIENTS.indexOf(c);return clientAccentPalette[Math.max(index,0)%clientAccentPalette.length]}
+function clientInitials(name){const words=name.trim().split(/\s+/).filter(Boolean);return (words.length>1?words[0][0]+words[1][0]:words[0]?.slice(0,2)||'CL').toLocaleUpperCase('pt-BR')}
+function clientMark(c){return '<span class="client-mark" aria-hidden="true" style="--client-accent:'+clientAccent(c)+'">'+safeChart(clientInitials(c.name))+'</span>';}
+function deckDecoration(step){
+ const shapes=[
+ '<path d="M45 210a140 140 0 0 1 140-140M76 210a109 109 0 0 1 109-109M107 210a78 78 0 0 1 78-78" stroke-width="2"/><circle cx="185" cy="210" r="140" opacity=".3"/><circle cx="185" cy="210" r="78" opacity=".5"/>',
+ '<circle cx="176" cy="124" r="82"/><circle cx="176" cy="124" r="54"/><circle cx="176" cy="124" r="27"/><path d="M176 42v164M94 124h164" opacity=".55"/><circle cx="176" cy="42" r="6"/><circle cx="258" cy="124" r="6"/>',
+ '',
+ '<path d="M65 185l68-62 49 34 88-101M213 56h57v57" stroke-width="3"/><circle cx="65" cy="185" r="8"/><circle cx="133" cy="123" r="8"/><circle cx="182" cy="157" r="8"/><path d="M30 215h260" opacity=".6"/>'
+ ];return shapes[step]?'<svg class="deck-decoration" aria-hidden="true" viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+shapes[step]+'</svg>':'';
+}
+function deckSpark(m){
+ const vals=m?.m||[],finite=vals.filter(Number.isFinite);if(m?.punctual||finite.length<2)return '';
+ const low=Math.min(...finite),high=Math.max(...finite),span=high-low||1,pts=vals.map((v,i)=>Number.isFinite(v)?[10+i*(140/Math.max(1,vals.length-1)),35-(v-low)/span*26]:null);
+ const lines=pts.map((p,i)=>p&&i&&pts[i-1]?'<path class="spark-line" pathLength="1" d="M'+pts[i-1].join(' ')+' L'+p.join(' ')+'" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>':'').join('');
+ const dots=pts.map(p=>p?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.3" fill="currentColor"/>':'').join('');
+ return '<div class="deck-spark" aria-hidden="true"><svg viewBox="0 0 160 45"><path d="M7 40h146" stroke="#354a65" stroke-dasharray="2 5"/>'+lines+dots+'</svg><span>Tendência dos recortes</span></div>';
+}
 const defaultPortfolioOrder=CLIENTS.map(c=>c.name);
 const orderStorageKey='rda-portfolio-order-v1';
 function normalizePortfolioOrder(input){const vals=Array.isArray(input)?input.filter(n=>defaultPortfolioOrder.includes(n)):[];return [...new Set(vals.concat(defaultPortfolioOrder))];}
@@ -1628,7 +1685,7 @@ renderRows=function(){
  const neutral=(sortMode==='portfolio'||sortMode==='name')&&!onlyTrafficDrop;
  const status=['Em iniciação','Pontual','Operação própria'].includes(c.status)?c.status:null;
  const metric=status?(status==='Pontual'?'Atendimento pontual':status+' · '+(m?safeChart(m.label):'Dados em verificação')):neutral?(m?safeChart(m.label):'Dados em verificação'):(m?(safeChart(m.label)+' · '+rdaNum(m.m[m.m.length-1])):'Dados não confirmados');
- return header+(manual?'<div class="order-row" data-order-row="'+id+'"><button type="button" class="order-grip" data-reorder="'+id+'" aria-label="Mover '+safeChart(c.name)+'; use seta para cima ou para baixo" title="Arraste para mover ou use as setas do teclado">'+gripIcon+'</button>':'')+'<button type="button" class="row '+(opened?'selected':'')+'" data-client="'+id+'" data-bucket="'+(neutral?'neutral':group)+'" id="client-row-'+id+'" aria-expanded="'+opened+'" aria-controls="detail-'+id+'"><span class="row-name"><span class="dot" style="background:'+(neutral?'#91abc8':color)+'"></span><b>'+safeChart(c.name)+'</b></span><span class="row-meta">'+metric+'</span><span class="row-badges">'+(neutral?'<span class="rda-open-label">'+(opened?'Recolher':'Ver detalhes')+'</span>':'<span class="presence-tag direction '+(p!==null&&p<0?'down':p!==null&&p>0?'up':'flat')+'">'+tag+'</span>')+'<span class="row-chevron" aria-hidden="true"></span></span></button>'+(manual?'</div>':'')+'<section class="detail client-detail" id="detail-'+id+'" aria-labelledby="client-row-'+id+'" '+(opened?'':'hidden')+'></section>';
+ return header+(manual?'<div class="order-row" data-order-row="'+id+'"><button type="button" class="order-grip" data-reorder="'+id+'" aria-label="Mover '+safeChart(c.name)+'; use seta para cima ou para baixo" title="Arraste para mover ou use as setas do teclado">'+gripIcon+'</button>':'')+'<button type="button" class="row '+(opened?'selected':'')+'" data-client="'+id+'" data-bucket="'+(neutral?'neutral':group)+'" id="client-row-'+id+'" aria-expanded="'+opened+'" aria-controls="detail-'+id+'"><span class="row-name">'+clientMark(c)+'<b>'+safeChart(c.name)+'</b></span><span class="row-meta">'+metric+'</span><span class="row-badges">'+(neutral?'<span class="rda-open-label">'+(opened?'Recolher':'Ver detalhes')+'</span>':'<span class="presence-tag direction '+(p!==null&&p<0?'down':p!==null&&p>0?'up':'flat')+'">'+tag+'</span>')+'<span class="row-chevron" aria-hidden="true"></span></span></button>'+(manual?'</div>':'')+'<section class="detail client-detail" id="detail-'+id+'" aria-labelledby="client-row-'+id+'" '+(opened?'':'hidden')+'></section>';
  }).join('');renderDetail();
 };
 
@@ -1650,7 +1707,7 @@ function deckEvolution(c,all,notes){
  const arrow=(v,i)=>{const delta=rdaPct(vals[i-1],v);return '<div class="deck-flow-arrow"><span>→</span>'+(Number.isFinite(delta)?'<small class="'+(delta<0?'negative':delta>0?'positive':'')+'">'+rdaDelta(vals[i-1],v)+'</small>':'')+'</div>';};
  const flow=vals.filter(Number.isFinite).length>=2&&!m.punctual?'<div class="deck-flow three-month-flow">'+vals.map((v,i)=>(i?arrow(v,i):'')+'<div class="deck-flow-month"><strong>'+deckFmt(v,m)+'</strong><span>'+safeChart(labels[i])+'</span></div>').join('')+'</div>':'';
  const comparison=valid?(m.recentLabels?'Comparação de janelas equivalentes: '+safeChart(labels.join(' × '))+'.':'Comparação em períodos equivalentes: dias 1 a 21 de outubro, novembro e dezembro. Variação acumulada calculada entre o primeiro e o último recorte confirmado.'):'Sem comparação percentual prematura. '+(c.status==='Pontual'?'Ativações em ocasiões específicas.':'A base anterior não é comparável ou não está confirmada.');
- return '<div class="deck-slide"><p class="deck-eyebrow">01 · Evolução do indicador principal</p><h3 class="deck-title">'+title+'</h3><div class="deck-hero"><div><div class="deck-big '+dir+'">'+safeChart(value)+'</div><div class="deck-result-description">'+caption+'</div></div>'+flow+'</div><p class="deck-foot">'+comparison+'<br>'+safeChart(notes[4])+'</p></div>';
+ return '<div class="deck-slide"><p class="deck-eyebrow">01 · Evolução do indicador principal</p><h3 class="deck-title">'+title+'</h3><div class="deck-hero"><div><div class="deck-big '+dir+'">'+safeChart(value)+'</div><div class="deck-result-description">'+caption+'</div></div>'+flow+'</div>'+deckSpark(m)+'<p class="deck-foot">'+comparison+'<br>'+safeChart(notes[4])+'</p></div>';
 }
 function deckHighlight(c,notes){
  const title=RDA_HIGHLIGHT_HEADLINES[c.name]||'Destaque da jornada';
@@ -1668,12 +1725,12 @@ function deckNumbers(c,all,notes){
  const googleMissing=['Mário Gás','Djan Imóveis'].includes(c.name)?'<p class="deck-subtle">Google Ads: conta não localizada nos acessos consultados.</p>':'';
  return '<div class="deck-slide"><p class="deck-eyebrow">03 · Números importantes</p><div class="deck-metric-row"><h3 class="deck-title" style="margin-bottom:0">Resultados em perspectiva</h3><label class="deck-metric-label">Indicador<select class="deck-metric" id="deck-metric-select">'+metricOpts+'</select></label></div>'+stats+charts+totals+detail+googleMissing+'</div>';
 }
-function deckChallenges(notes){return '<div class="deck-slide"><p class="deck-eyebrow">04 · Onde podemos evoluir</p><h3 class="deck-title">Gargalos e oportunidades</h3><div class="deck-challenges"><section><h3>Gargalo</h3><p>'+safeChart(notes[0])+'</p></section><section><h3>Oportunidade</h3><p>'+safeChart(notes[1])+'</p></section></div><p class="deck-next"><b>Próximo passo:</b> '+safeChart(notes[3])+'</p></div>';}
+function deckChallenges(notes){return '<div class="deck-slide"><p class="deck-eyebrow">04 · Onde podemos evoluir</p><h3 class="deck-title">Gargalos e oportunidades</h3><div class="deck-challenges"><section><h3>'+ICON.alert+' Gargalo</h3><p>'+safeChart(notes[0])+'</p></section><section><h3>'+ICON.bulb+' Oportunidade</h3><p>'+safeChart(notes[1])+'</p></section></div><p class="deck-next"><b>Próximo passo:</b> '+safeChart(notes[3])+'</p></div>';}
 function renderDeck(el,c){
  const all=RDA2026[c.name]||[],notes=RDA2026_NOTES[c.name]||['Em verificação.','Validar com o cliente.','Sem destaque confirmado.','Alinhar na reunião.','Data a confirmar.'];
  const status=['Em iniciação','Pontual','Operação própria'].includes(c.status)?c.status:'Dados até 21/12';
  const idx=deckState.step,content=[()=>deckEvolution(c,all,notes),()=>deckHighlight(c,notes),()=>deckNumbers(c,all,notes),()=>deckChallenges(notes)][idx]();
- el.innerHTML='<div class="deck-header"><div><p class="work-kicker">Apresentação de performance · 2026</p><h2>'+safeChart(c.name)+'</h2></div><span class="presence-tag work-status">'+safeChart(status)+'</span></div><nav class="deck-tabs" aria-label="Slides do cliente">'+deckSteps.map((label,i)=>'<button type="button" class="deck-tab" data-deck-step="'+i+'" '+(i===idx?'aria-current="step"':'')+'>'+safeChart(label)+'</button>').join('')+'<div class="deck-controls"><button type="button" class="deck-arrow" data-deck-nav="-1" aria-label="Slide anterior" '+(idx===0?'disabled':'')+'>'+deckArrow('left')+'</button><span class="deck-counter">'+(idx+1)+' / '+deckSteps.length+'</span><button type="button" class="deck-arrow" data-deck-nav="1" aria-label="Próximo slide" '+(idx===deckSteps.length-1?'disabled':'')+'>'+deckArrow('right')+'</button></div></nav><div class="deck-stage" data-direction="'+deckState.direction+'" aria-live="polite">'+content+'</div>';
+ el.innerHTML='<div class="deck-shell" style="--client-accent:'+clientAccent(c)+'"><div class="deck-header"><div class="deck-client-heading">'+clientMark(c)+'<div><p class="work-kicker">Apresentação de performance · 2026</p><h2>'+safeChart(c.name)+'</h2></div></div><span class="presence-tag work-status">'+safeChart(status)+'</span></div><nav class="deck-tabs" aria-label="Slides do cliente">'+deckSteps.map((label,i)=>'<button type="button" class="deck-tab" data-deck-step="'+i+'" '+(i===idx?'aria-current="step"':'')+'>'+safeChart(label)+'</button>').join('')+'<div class="deck-controls"><button type="button" class="deck-arrow" data-deck-nav="-1" aria-label="Slide anterior" '+(idx===0?'disabled':'')+'>'+deckArrow('left')+'</button><span class="deck-counter">'+(idx+1)+' / '+deckSteps.length+'</span><button type="button" class="deck-arrow" data-deck-nav="1" aria-label="Próximo slide" '+(idx===deckSteps.length-1?'disabled':'')+'>'+deckArrow('right')+'</button></div></nav><div class="deck-progress" aria-hidden="true">'+deckSteps.map((_,i)=>'<i class="'+(i<idx?'done':i===idx?'current':'')+'"></i>').join('')+'</div><div class="deck-stage" data-direction="'+deckState.direction+'" aria-live="polite">'+deckDecoration(idx)+content+'</div></div>';
  const go=(next,focus=false)=>{if(next<0||next>=deckSteps.length||next===deckState.step)return;deckState.direction=next<deckState.step?'back':'forward';deckState.step=next;renderDeck(el,c);if(focus)el.querySelector('[data-deck-step="'+next+'"]')?.focus({preventScroll:true});};
  el.querySelectorAll('[data-deck-step]').forEach(btn=>btn.addEventListener('click',()=>go(Number(btn.dataset.deckStep),true)));
  el.querySelectorAll('[data-deck-nav]').forEach(btn=>btn.addEventListener('click',()=>go(idx+Number(btn.dataset.deckNav),true)));
